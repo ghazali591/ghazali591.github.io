@@ -1,91 +1,873 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Website resmi MTs Terpadu Duri">
-<title>MTs Terpadu Duri</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--primary:#174D38;--accent:#E5C982;--bg:#FFFEFA;--ink:#26352e;--muted:#748078;--line:#e8ece7;--card:#fff;--sans:'Plus Jakarta Sans',sans-serif;--display:'Cormorant Garamond',serif;--modern:'DM Sans',sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px}body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.7}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button,input,textarea{font:inherit}.wrap{width:min(1160px,88%);margin:auto}.top{background:var(--primary);color:#fff;font:12px var(--modern);padding:8px 0}.top .wrap{display:flex;justify-content:space-between;gap:15px}.social{display:flex;gap:18px}.nav{position:sticky;top:0;z-index:30;background:#fffdf9ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.navin{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.logo{width:49px;height:49px;border-radius:14px;background:var(--primary);color:var(--accent);display:grid;place-items:center;font-weight:800;overflow:hidden}.logo img{width:100%;height:100%;object-fit:contain}.brand strong{display:block;color:var(--primary);font-size:14px;line-height:1.3}.brand small{display:block;color:var(--muted);font:11px var(--modern)}.links{display:flex;align-items:center;gap:22px;font-size:12px;font-weight:700}.links a:hover{color:var(--primary)}.pill{background:var(--primary);color:#fff!important;padding:10px 17px;border-radius:8px}.hamb{display:none;border:1px solid var(--line);background:white;border-radius:9px;padding:9px 12px;color:var(--primary)}.hero{min-height:570px;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,#0b3025ed,#103b2b8a),var(--primary);background-position:center;background-size:cover}.hero .wrap{padding:85px 0}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}.hero h1{font:600 clamp(46px,7vw,78px)/.98 var(--display);max-width:780px;margin:18px 0}.hero p{font:16px/1.8 var(--modern);max-width:620px;color:#ffffffd9}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--primary);padding:13px 20px;border:0;border-radius:9px;font-weight:800;font-size:12px;margin-top:25px}.section{padding:78px 0}.soft{background:#f4f6f1}.heading{text-align:center;margin:0 auto 38px;max-width:680px}.heading span{color:#9c8044;letter-spacing:3px;text-transform:uppercase;font-size:10px;font-weight:800}.heading h2{font:600 clamp(36px,5vw,50px)/1.1 var(--display);color:var(--primary);margin:8px 0}.heading p{font:14px/1.8 var(--modern);color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 8px 30px #173b2710}.card img{width:100%;height:205px;object-fit:cover;background:#e9eee8}.cardbody{padding:20px}.card h3{font-size:15px;color:var(--primary);margin-bottom:7px}.card p{font:13px/1.8 var(--modern);color:var(--muted);white-space:pre-line}.textlink{display:inline-block;color:var(--primary);font-size:12px;font-weight:800;margin-top:12px}.welcome{display:grid;grid-template-columns:.85fr 1.15fr;gap:45px;align-items:center}.welcome img{width:100%;height:360px;object-fit:cover;border-radius:18px;background:#e9eee8}.welcome h2{font:600 45px/1.05 var(--display);color:var(--primary);margin:8px 0 15px}.welcome p{color:var(--muted);font:14px/1.9 var(--modern);white-space:pre-line}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 14px;text-align:center;transition:.2s}.tile:hover{transform:translateY(-4px);box-shadow:0 12px 25px #173b2710}.tile .ico{font-size:29px}.tile strong{display:block;color:var(--primary);font-size:13px;margin-top:8px}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.gallery img{width:100%;height:220px;object-fit:cover;border-radius:13px;cursor:zoom-in;background:#e9eee8}.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.panel{background:white;border:1px solid var(--line);padding:25px;border-radius:15px}.panel h3{color:var(--primary);margin-bottom:10px}.panel p,.panel li{font:13px/1.8 var(--modern);color:var(--muted)}.panel ul{padding-left:20px}.mapframe{width:100%;height:330px;border:0;border-radius:14px;background:#e9eee8}.form{display:grid;gap:12px}.form input,.form textarea{width:100%;border:1px solid #dce3dc;border-radius:9px;padding:12px;background:#fff;outline-color:var(--primary)}.form textarea{min-height:120px;resize:vertical}.form button{background:var(--primary);color:#fff;border:0;padding:13px;border-radius:9px;font-weight:800}.notice{font-size:12px;color:var(--muted);margin-top:10px}.footer{background:#103a2a;color:#fff;padding:48px 0 25px}.footer h2{font:600 39px var(--display);color:var(--accent)}.footer p{font:12px var(--modern);color:#ffffffb8}.footrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.adminlink{font-size:11px;color:#ffffff9c}.orb{position:fixed;right:20px;bottom:22px;z-index:50;width:54px;height:54px;border:0;border-radius:50%;background:var(--primary);color:var(--accent);font-size:23px;box-shadow:0 5px 25px #174d3866}.orbmenu{position:fixed;right:26px;bottom:88px;z-index:49;display:none;gap:9px;flex-direction:column;align-items:flex-end}.orbmenu.open{display:flex}.orbmenu a{background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px 15px;font-size:12px;font-weight:700;color:var(--primary);box-shadow:0 5px 20px #0001}.empty{padding:25px;text-align:center;color:var(--muted);background:#f5f6f2;border-radius:12px;font-size:13px}.modal{position:fixed;inset:0;background:#071a12e8;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modal img{max-height:90vh;max-width:95vw;border-radius:10px}.modal button{position:absolute;top:20px;right:24px;background:#fff;border:0;border-radius:50%;width:40px;height:40px;font-size:22px}
-@media(max-width:850px){.links{display:none;position:absolute;left:0;right:0;top:82px;background:#fff;padding:18px 6%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:15px}.links.show{display:flex}.hamb{display:block}.grid{grid-template-columns:repeat(2,1fr)}.welcome{grid-template-columns:1fr;gap:25px}.tiles{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.hero{min-height:500px}.gallery{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.wrap{width:90%}.top .wrap{font-size:10px}.social{gap:9px}.grid,.gallery{grid-template-columns:1fr}.gallery img{height:230px}.section{padding:58px 0}.hero .wrap{padding:70px 0}.hero h1{font-size:51px}.welcome img{height:270px}.tiles{gap:10px}.tile{padding:19px 8px}}
-#adminSite{min-height:100vh;background:#f5f7f3}#adminFrame{display:block;width:100%;height:100vh;min-height:700px;border:0;background:#f5f7f3}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTs Terpadu Duri Darul Ulum — Ilmu, Akhlak, Prestasi</title>
+  <meta name="description" content="Website Resmi MTs Terpadu Duri Darul Ulum. Mencetak generasi berilmu, berakhlak mulia, dan berprestasi." />
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23064e3b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23d4af37' font-size='44' font-family='sans-serif' font-weight='bold'%3EDU%3C/text%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Montserrat:wght@500;600;700;800&family=Nunito:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --primary: #064e3b;
+      --secondary: #10b981;
+      --accent: #d4af37;
+      --bg: #f8faf8;
+      --surface: #ffffff;
+      --text: #0f1f1a;
+      --muted: #4b635b;
+      --navbar-bg: #ffffff;
+      --btn-bg: #d4af37;
+      --btn-text: #064e3b;
+      --footer-bg: #053b2c;
+      --radius-card: 1.25rem;
+      --shadow-card: 0 12px 30px -12px rgba(6, 78, 59, 0.14);
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Poppins', system-ui, -apple-system, sans-serif;
+      --font-nav: 'Poppins', system-ui, sans-serif;
+      --font-size-base: 15px;
+      --line-height-base: 1.65;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: var(--font-size-base);
+      line-height: var(--line-height-base);
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    h1, h2, h3, .font-heading { font-family: var(--font-heading); }
+    nav, .font-nav { font-family: var(--font-nav); }
+
+    .card-modern {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      box-shadow: 0 7px 0 rgba(6, 78, 59, 0.14), var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(6, 78, 59, 0.12);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .anim-on .card-modern:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 11px 0 rgba(6, 78, 59, 0.18), 0 24px 40px -14px rgba(6, 78, 59, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #f3d673 0%, var(--btn-bg) 55%, #b8911e 100%);
+      color: var(--btn-text);
+      font-weight: 700;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      transition: all 0.18s ease;
+      box-shadow: 0 5px 0 #8a6a0d, 0 12px 22px -8px rgba(212, 175, 55, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .btn-gold:active { transform: translateY(4px); }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--secondary) 0%, var(--primary) 100%);
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 5px 0 #032d22, 0 12px 20px -8px rgba(6, 78, 59, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: all 0.18s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-primary:active { transform: translateY(4px); }
+
+    .icon-badge {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .icon-badge::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(165deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.08) 45%, rgba(0,0,0,0.22) 100%);
+      pointer-events: none;
+    }
+    .icon-3d-emerald { box-shadow: 0 8px 0 #065f46, 0 16px 24px -8px rgba(5, 150, 105, 0.5); }
+    .icon-3d-gold { box-shadow: 0 8px 0 #92400e, 0 16px 24px -8px rgba(217, 119, 6, 0.5); }
+    .icon-3d-sky { box-shadow: 0 8px 0 #075985, 0 16px 24px -8px rgba(2, 132, 199, 0.5); }
+    .icon-3d-teal { box-shadow: 0 8px 0 #115e59, 0 16px 24px -8px rgba(13, 148, 136, 0.5); }
+    .icon-3d-purple { box-shadow: 0 8px 0 #4c1d95, 0 16px 24px -8px rgba(109, 40, 217, 0.5); }
+
+    .social-3d {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1.15rem;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .social-3d-fb { background: linear-gradient(145deg, #3b82f6 0%, #1d4ed8 55%, #1e3a8a 100%); box-shadow: 0 10px 0 #172554; }
+    .social-3d-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); box-shadow: 0 10px 0 #831843; }
+    .social-3d:hover { transform: translateY(-5px) scale(1.05); }
+
+    .marquee-wrap { overflow: hidden; white-space: nowrap; }
+    .marquee-content { display: inline-block; padding-left: 100%; animation: marquee 28s linear infinite; }
+    .marquee-wrap:hover .marquee-content { animation-play-state: paused; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+    .header-curved {
+      background: var(--navbar-bg);
+      border-bottom-left-radius: 2rem;
+      border-bottom-right-radius: 2rem;
+      box-shadow: 0 12px 30px -15px rgba(6, 78, 59, 0.2);
+    }
+    .hero-curve-bottom { position: absolute; bottom: -1px; left: 0; width: 100%; overflow: hidden; line-height: 0; }
+
+    #loading-screen {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--primary);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #loading-screen.hide { opacity: 0; visibility: hidden; }
+
+    .masonry { column-count: 1; column-gap: 1.25rem; }
+    @media (min-width: 640px) { .masonry { column-count: 2; } }
+    @media (min-width: 1024px) { .masonry { column-count: 3; } }
+    .masonry-item { break-inside: avoid; margin-bottom: 1.25rem; }
+
+    .adm-input {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(100,116,139,0.28);
+      background: rgba(255,255,255,0.96);
+      color: #0f172a;
+      font-size: 0.875rem;
+      outline: none;
+    }
+    .adm-input:focus { border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(16,185,129,0.18); }
+  </style>
 </head>
-<body>
-<div id="publicSite">
-<div class="top"><div class="wrap"><span id="topTag">Madrasah Unggul dan Berkarakter</span><div class="social"><a id="facebookTop" href="#" target="_blank" rel="noopener">Facebook</a><a id="instagramTop" href="#" target="_blank" rel="noopener">Instagram</a></div></div></div>
-<header class="nav"><div class="wrap navin">
-<a class="brand" href="#beranda"><div class="logo" id="logoMark">MT</div><div><strong id="schoolName">MTs Terpadu Duri</strong><small id="tagline">Madrasah Unggul dan Berkarakter</small></div></a>
-<button class="hamb" id="hamb" aria-label="Buka menu">☰</button>
-<nav class="links" id="links"><a href="#beranda">Beranda</a><a href="#profil">Profil</a><a href="#akademik">Akademik</a><a href="#prestasi">Prestasi</a><a href="#ekstrakurikuler">Ekstrakurikuler</a><a href="#galeri">Galeri</a><a href="#lokasi">Lokasi Kami</a><a href="#kontak">Kontak</a><a class="pill" href="#ppdb">PPDB</a></nav>
-</div></header>
-<main>
-<section class="hero" id="beranda"><div class="wrap"><div class="eyebrow">Selamat Datang di</div><h1 id="heroTitle">Membangun Generasi Berilmu dan Berakhlak</h1><p id="heroDesc">MTs Terpadu Duri, tempat tumbuhnya generasi yang berilmu, berkarakter, dan siap menghadapi masa depan.</p><a class="btn" href="#profil">Jelajahi Madrasah ↗</a></div></section>
-<section class="section"><div class="wrap welcome"><img id="principalPhoto" alt="Sambutan Kepala Madrasah" src=""><div><div class="eyebrow">Sambutan Kepala Madrasah</div><h2 id="principalName">Kepala Madrasah</h2><p id="principalText">Selamat datang di website resmi MTs Terpadu Duri. Kami berkomitmen menyelenggarakan pendidikan yang mengembangkan ilmu pengetahuan, karakter, dan akhlak mulia.</p></div></div></section>
-<section class="section soft" id="profil"><div class="wrap"><div class="heading"><span>Mengenal Kami</span><h2>Profil Madrasah</h2><p>Menumbuhkan generasi yang berilmu, berkarakter, dan berakhlak mulia.</p></div><div class="split"><article class="panel"><h3>Sejarah Madrasah</h3><p id="history">Informasi sejarah madrasah akan ditampilkan di sini.</p></article><article class="panel"><h3>Visi dan Misi</h3><p><b>Visi</b></p><p id="vision">Visi madrasah akan ditampilkan di sini.</p><br><b>Misi</b><ul id="mission"><li>Misi madrasah akan ditampilkan di sini.</li></ul></article></div><div class="panel" style="margin-top:20px"><h3>Struktur Organisasi</h3><img id="orgImage" alt="Struktur organisasi madrasah" style="max-height:560px;object-fit:contain;margin:auto" src=""><p id="orgFallback" class="notice">Bagan struktur organisasi akan ditampilkan setelah diunggah oleh Admin.</p></div></div></section>
-<section class="section" id="akademik"><div class="wrap"><div class="heading"><span>Pendidikan</span><h2>Akademik</h2><p>Program pendidikan dan fasilitas pendukung pembelajaran.</p></div><div class="grid" id="academicList"><div class="empty">Konten akademik akan dimuat dari database.</div></div><div class="panel" style="margin-top:25px"><h3>Sarana dan Prasarana</h3><div id="facilities" class="grid"></div></div><div class="panel" style="margin-top:25px"><h3>Tenaga Pendidik</h3><div class="grid" id="teacherList"><div class="empty">Data tenaga pendidik akan dimuat dari database.</div></div></div></div></section>
-<section class="section soft" id="prestasi"><div class="wrap"><div class="heading"><span>Pencapaian</span><h2>Prestasi</h2><p>Apresiasi atas usaha, kerja keras, dan pencapaian warga madrasah.</p></div><div class="grid" id="achievementList"><div class="empty">Data prestasi akan dimuat dari database.</div></div></div></section>
-<section class="section" id="ekstrakurikuler"><div class="wrap"><div class="heading"><span>Pengembangan Diri</span><h2>Ekstrakurikuler</h2><p>Ruang untuk mengembangkan minat, bakat, dan keterampilan.</p></div><div class="tiles" id="extraList"><div class="empty">Data ekstrakurikuler akan dimuat dari database.</div></div></div></section>
-<section class="section soft" id="galeri"><div class="wrap"><div class="heading"><span>Dokumentasi</span><h2>Galeri Madrasah</h2><p>Potret kegiatan dan suasana MTs Terpadu Duri.</p></div><div class="gallery" id="galleryList"><div class="empty">Foto galeri akan dimuat dari database.</div></div><p style="text-align:center"><a class="textlink" href="#galeri" id="galleryMore">Lihat Semua Galeri</a></p></div></section>
-<section class="section" id="ppdb"><div class="wrap"><div class="heading"><span>Penerimaan Peserta Didik Baru</span><h2 id="ppdbTitle">PPDB MTs Terpadu Duri</h2><p id="ppdbDesc">Informasi penerimaan peserta didik baru.</p></div><div class="split"><img id="ppdbPoster" alt="Poster PPDB" style="max-height:480px;object-fit:contain;margin:auto" src=""><div class="panel"><h3>Jadwal Pendaftaran</h3><p id="ppdbSchedule">Informasi jadwal akan diumumkan.</p><br><h3>Persyaratan</h3><ul id="ppdbRequirements"><li>Informasi persyaratan akan diumumkan.</li></ul><a id="registerLink" class="btn" href="#" target="_blank" rel="noopener">Informasi Pendaftaran ↗</a></div></div></div></section>
-<section class="section soft" id="lokasi"><div class="wrap"><div class="heading"><span>Kunjungi Kami</span><h2>Lokasi Madrasah</h2><p id="locationDesc">Temukan lokasi MTs Terpadu Duri.</p></div><div class="split"><div class="panel"><h3>Alamat</h3><p id="address">MTs Terpadu Duri, Kecamatan Bathin Solapan, Kabupaten Bengkalis, Riau.</p><a id="mapsLink" class="textlink" target="_blank" rel="noopener" href="#">Buka petunjuk arah Google Maps ↗</a></div><div id="streetViewBox"><div class="empty">Panorama 360° akan ditampilkan jika tautan Street View tersedia.</div></div></div></div></section>
-<section class="section" id="kontak"><div class="wrap"><div class="heading"><span>Hubungi Kami</span><h2>Kontak Madrasah</h2><p id="contactDesc">Silakan hubungi kami untuk informasi lebih lanjut.</p></div><div class="split"><div class="panel"><h3>Informasi Kontak</h3><p>Telepon/WhatsApp: <b id="phone">Belum diatur</b></p><p>Email: <b id="email">Belum diatur</b></p><p class="notice">Kontak resmi dapat diperbarui melalui Dashboard Admin.</p></div><form class="panel form" id="contactForm"><h3>Kirim Pesan</h3><input name="name" placeholder="Nama" required maxlength="100"><input name="email" type="email" placeholder="Email (opsional)" maxlength="200"><textarea name="message" placeholder="Tuliskan pesan Anda" required maxlength="3000"></textarea><button type="submit">Kirim Pesan</button><div id="formStatus" class="notice" aria-live="polite"></div></form></div></div></section>
-</main>
-<footer class="footer"><div class="wrap"><div class="footrow"><div><h2 id="footerName">MTs Terpadu Duri</h2><p id="footerText">Madrasah Unggul dan Berkarakter</p></div><div class="social"><a id="facebookFoot" href="#" target="_blank" rel="noopener">Facebook</a><a id="instagramFoot" href="#" target="_blank" rel="noopener">Instagram</a><a class="adminlink" href="#admin">Admin</a></div></div><p style="margin-top:35px">© <span id="year"></span> <span id="copyrightName">MTs Terpadu Duri</span>. Hak cipta dilindungi.</p></div></footer>
-<div class="orbmenu" id="orbmenu"><a href="#profil">⌂ Profil</a><a href="#akademik">▤ Akademik</a><a href="#prestasi">🏆 Prestasi</a><a href="#galeri">▧ Galeri</a><a href="#ppdb">✦ PPDB</a><a href="#admin">⚙ Admin</a></div><button class="orb" id="orb" aria-label="Menu cepat">•••</button>
-<div class="modal" id="imageModal"><button id="closeModal" aria-label="Tutup">×</button><img id="modalImage" alt="Foto galeri diperbesar"></div>
-</div>
-<section id="adminSite" hidden><iframe id="adminFrame" title="Dashboard Admin MTs Terpadu Duri"></iframe></section>
-<script>
-window.SITE_SUPABASE_URL='https://wmjfzuwiecjadkgclrhl.supabase.co';
-window.SITE_SUPABASE_ANON_KEY='sb_publishable_AorUVlvnlJ9MKwpxsnrpEw_WzM5ot1d';
-let db=null;
-if(window.supabase && window.SITE_SUPABASE_URL.startsWith('https://') && !window.SITE_SUPABASE_URL.includes('GANTI_') && !window.SITE_SUPABASE_ANON_KEY.includes('GANTI_')) db=window.supabase.createClient(window.SITE_SUPABASE_URL,window.SITE_SUPABASE_ANON_KEY);
-const $=id=>document.getElementById(id), safe=(v,fallback='')=>v==null||v===''?fallback:v;
-function setImage(id,url){const el=$(id);if(url){el.src=url;el.style.display='';}else{el.removeAttribute('src');el.style.display='none';}}
-function linkSet(id,url){const el=$(id);el.href=url||'#';el.style.display=url?'':'none';}
-function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
-function card(item,teacher=false){const el=node('article','card');if(item.image_url||item.photo_url){const im=node('img');im.src=item.image_url||item.photo_url;im.alt=item.title||item.name||'Foto';el.append(im);}const b=node('div','cardbody');b.append(node('h3','',item.title||item.name||'Informasi'));let desc=item.description||[item.title,item.position,item.subject,item.education].filter(Boolean).join(' • ');b.append(node('p','',desc||''));el.append(b);return el;}
-async function one(table){if(!db)return null;const {data,error}=await db.from(table).select('*').limit(1).maybeSingle();if(error)console.warn(table,error.message);return data;}
-async function many(table,order='sort_order'){if(!db)return [];let q=db.from(table).select('*');if(order)q=q.order(order,{ascending:true});const {data,error}=await q;if(error){console.warn(table,error.message);return [];}return data||[];}
-async function loadSite(){
- if(!db){$('formStatus').textContent='Website belum terhubung ke Supabase. Isi Project URL dan anon/publishable key di index.html.';return;}
- const [s,h,p,c,loc,sm,pp,theme,academics,teachers,achievements,extras,gallery]=await Promise.all([one('site_settings'),one('home_content'),one('profile_content'),one('contact_settings'),one('location_settings'),one('social_media'),one('ppdb_content'),one('theme_settings'),many('academic_content'),many('teachers'),many('achievements','created_at'),many('extracurriculars','created_at'),many('gallery')]);
- if(s){$('schoolName').textContent=s.school_name||'MTs Terpadu Duri';$('footerName').textContent=$('copyrightName').textContent=s.school_name||'MTs Terpadu Duri';$('tagline').textContent=$('topTag').textContent=s.tagline||'';$('footerText').textContent=s.footer_text||s.tagline||'';if(s.logo_url){$('logoMark').innerHTML='';const im=node('img');im.src=s.logo_url;im.alt='Logo madrasah';$('logoMark').append(im);}}
- if(h){$('heroTitle').textContent=safe(h.hero_title,$('heroTitle').textContent);$('heroDesc').textContent=safe(h.hero_description,$('heroDesc').textContent);if(h.hero_image)$('beranda').style.backgroundImage=`linear-gradient(90deg,#0b3025ed,#103b2b8a),url("${h.hero_image}")`;$('principalName').textContent=h.principal_name||'Kepala Madrasah';$('principalText').textContent=h.principal_greeting||'';setImage('principalPhoto',h.principal_photo);}
- if(p){$('history').textContent=p.history||'';$('vision').textContent=p.vision||'';$('mission').innerHTML='';(Array.isArray(p.mission)?p.mission:[]).forEach(x=>$('mission').append(node('li','',x)));if(p.organization_image){setImage('orgImage',p.organization_image);$('orgFallback').style.display='none';}}
- if(c){$('contactDesc').textContent=c.description||'';$('phone').textContent=c.phone||'Belum diatur';$('email').textContent=c.email||'Belum diatur';}
- if(loc){$('address').textContent=loc.address||$('address').textContent;$('locationDesc').textContent=loc.description||'';linkSet('mapsLink',loc.google_maps_url);if(loc.street_view_embed){const f=document.createElement('iframe');f.className='mapframe';f.src=loc.street_view_embed;f.loading='lazy';f.allowFullscreen=true;f.referrerPolicy='no-referrer-when-downgrade';$('streetViewBox').replaceChildren(f);}}
- if(sm){['facebookTop','facebookFoot'].forEach(id=>linkSet(id,sm.facebook_url));['instagramTop','instagramFoot'].forEach(id=>linkSet(id,sm.instagram_url));}
- if(pp){$('ppdbTitle').textContent=pp.title||'PPDB MTs Terpadu Duri';$('ppdbDesc').textContent=pp.description||'';$('ppdbSchedule').textContent=pp.schedule||'';setImage('ppdbPoster',pp.poster_url);$('ppdbRequirements').innerHTML='';(Array.isArray(pp.requirements)?pp.requirements:[]).forEach(x=>$('ppdbRequirements').append(node('li','',x)));linkSet('registerLink',pp.registration_url);}
- if(theme){document.documentElement.style.setProperty('--primary',theme.primary_color||'#174D38');document.documentElement.style.setProperty('--accent',theme.accent_color||'#E5C982');document.documentElement.style.setProperty('--bg',theme.background_color||'#FFFEFA');}
- render('academicList',academics.filter(x=>x.category!=='Sarana dan Prasarana').map(x=>card(x)));render('facilities',academics.filter(x=>x.category==='Sarana dan Prasarana').map(x=>card(x)));render('teacherList',teachers.map(x=>card(x,true)));render('achievementList',achievements.map(x=>card(x)));render('extraList',extras.map(x=>{const e=node('a','tile');e.href='#';e.append(node('div','ico','✦'),node('strong','',x.title));e.title=x.description||x.title;return e;}));
- const homeGallery=gallery.filter(x=>x.show_on_home).slice(0,3);const chosen=homeGallery.length?homeGallery:gallery.slice(0,3);$('galleryList').replaceChildren();chosen.forEach(x=>{const im=node('img');im.src=x.image_url;im.alt=x.title||'Galeri madrasah';im.addEventListener('click',()=>showImage(im.src));$('galleryList').append(im);});
-}
-function render(id,items){$(id).replaceChildren();if(!items.length){$(id).append(node('div','empty','Konten akan ditambahkan melalui Dashboard Admin.'));return;}items.forEach(x=>$(id).append(x));}
-function showImage(src){$('modalImage').src=src;$('imageModal').classList.add('show');}
-$('closeModal').onclick=()=>$('imageModal').classList.remove('show');$('imageModal').onclick=e=>{if(e.target===$('imageModal'))$('imageModal').classList.remove('show')};
-$('hamb').onclick=()=>$('links').classList.toggle('show');$('links').querySelectorAll('a').forEach(a=>a.onclick=()=>$('links').classList.remove('show'));
-$('orb').onclick=()=>{$('orbmenu').classList.toggle('open');$('orb').textContent=$('orbmenu').classList.contains('open')?'×':'•••';};
-$('year').textContent=new Date().getFullYear();
-$('contactForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target),payload={name:f.get('name').trim(),email:f.get('email').trim()||null,message:f.get('message').trim()};if(!db){$('formStatus').textContent='Form belum aktif. Website belum terhubung ke Supabase.';return;}const {error}=await db.from('contact_messages').insert(payload);$('formStatus').textContent=error?'Pesan belum dapat dikirim. Silakan coba kembali.':'Pesan berhasil dikirim. Terima kasih.';if(!error)e.target.reset();});
-loadSite();
-// Admin digabung dalam dokumen yang sama. Hash route dipakai agar kompatibel dengan GitHub Pages.
-const ADMIN_DOCUMENT="\u003c!DOCTYPE html\u003e\n\u003chtml lang=\"id\"\u003e\u003chead\u003e\u003cmeta charset=\"UTF-8\"\u003e\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\"\u003e\u003ctitle\u003eAdmin - MTs Terpadu Duri\u003c/title\u003e\n\u003clink rel=\"preconnect\" href=\"https://fonts.googleapis.com\"\u003e\u003clink href=\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800\u0026family=Cormorant+Garamond:wght@600\u0026display=swap\" rel=\"stylesheet\"\u003e\u003cscript src=\"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2\"\u003e\u003c/script\u003e\n\u003cstyle\u003e\n:root{--g:#174D38;--gold:#E5C982;--bg:#f5f7f3;--ink:#26352e}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px 'Plus Jakarta Sans',sans-serif;color:var(--ink)}button,input,textarea,select{font:inherit}.login{max-width:410px;margin:9vh auto;background:#fff;padding:32px;border-radius:18px;box-shadow:0 15px 50px #173b2714}.login h1{font:600 38px 'Cormorant Garamond';color:var(--g);margin:0}.muted{color:#77827b;font-size:12px}.field{display:grid;gap:6px;margin:15px 0}.field input,.field textarea,.field select{padding:12px;border:1px solid #dce3dc;border-radius:9px;width:100%;background:white}.btn{border:0;border-radius:9px;background:var(--g);color:#fff;padding:12px 16px;font-weight:700;cursor:pointer}.btn.alt{background:#e9eee8;color:var(--g)}.app{display:none;min-height:100vh}.side{position:fixed;inset:0 auto 0 0;width:245px;background:var(--g);color:white;padding:25px 15px;overflow:auto}.side h2{font:600 32px 'Cormorant Garamond';color:var(--gold);margin:0 10px}.side p{font-size:11px;color:#ffffff9c;margin:0 10px 20px}.side button{display:block;width:100%;text-align:left;background:transparent;border:0;color:#fff;padding:11px;border-radius:8px;font-size:12px;cursor:pointer}.side button.active,.side button:hover{background:#ffffff20}.main{margin-left:245px;padding:30px;max-width:1300px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.top h1{font-size:23px;margin:0;color:var(--g)}.box{background:#fff;border:1px solid #e5ebe4;border-radius:14px;padding:22px;margin-bottom:18px}.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.editor .field{margin:0}.editor textarea{min-height:100px}.editor .wide{grid-column:1/-1}.rowitem{padding:13px 0;border-bottom:1px solid #edf0eb;display:flex;justify-content:space-between;gap:10px;align-items:center}.rowitem small{display:block;color:#77827b}.danger{background:#a43a36}.status{font-size:12px;color:#66746b;margin-top:10px}.hidden{display:none!important}@media(max-width:760px){.side{position:relative;width:auto;inset:auto;display:flex;flex-wrap:wrap;padding:12px}.side h2,.side p{width:100%}.side button{width:auto}.main{margin:0;padding:15px}.editor{grid-template-columns:1fr}.editor .wide{grid-column:auto}.login{margin:5vh 15px}}\n\u003c/style\u003e\u003c/head\u003e\u003cbody\u003e\n\u003csection class=\"login\" id=\"loginBox\"\u003e\u003ch1\u003eAdmin Madrasah\u003c/h1\u003e\u003cp class=\"muted\"\u003eMasuk untuk mengelola konten website MTs Terpadu Duri.\u003c/p\u003e\u003cform id=\"loginForm\"\u003e\u003cdiv class=\"field\"\u003e\u003clabel\u003eEmail Admin\u003c/label\u003e\u003cinput name=\"email\" type=\"email\" required autocomplete=\"username\"\u003e\u003c/div\u003e\u003cdiv class=\"field\"\u003e\u003clabel\u003ePassword\u003c/label\u003e\u003cinput name=\"password\" type=\"password\" required autocomplete=\"current-password\"\u003e\u003c/div\u003e\u003cbutton class=\"btn\" style=\"width:100%\"\u003eMasuk Dashboard\u003c/button\u003e\u003cdiv id=\"loginStatus\" class=\"status\"\u003e\u003c/div\u003e\u003c/form\u003e\u003cp class=\"muted\"\u003eAkun dibuat melalui Supabase Authentication. Jangan membagikan password.\u003c/p\u003e\u003ca href=\"index.html\" class=\"muted\"\u003e← Kembali ke website\u003c/a\u003e\u003c/section\u003e\n\u003cdiv class=\"app\" id=\"app\"\u003e\u003caside class=\"side\"\u003e\u003ch2\u003eMTs Terpadu Duri\u003c/h2\u003e\u003cp\u003eContent Management System\u003c/p\u003e\u003cdiv id=\"nav\"\u003e\u003c/div\u003e\u003c/aside\u003e\u003cmain class=\"main\"\u003e\u003cdiv class=\"top\"\u003e\u003cdiv\u003e\u003ch1 id=\"pageTitle\"\u003eDashboard\u003c/h1\u003e\u003cdiv class=\"muted\" id=\"adminEmail\"\u003e\u003c/div\u003e\u003c/div\u003e\u003cbutton class=\"btn alt\" id=\"logout\"\u003eKeluar\u003c/button\u003e\u003c/div\u003e\u003csection id=\"content\"\u003e\u003c/section\u003e\u003c/main\u003e\u003c/div\u003e\n\u003cscript\u003e\nconst SUPABASE_URL=parent.SITE_SUPABASE_URL,SUPABASE_ANON_KEY=parent.SITE_SUPABASE_ANON_KEY;\nconst db=window.supabase\u0026\u0026SUPABASE_URL.startsWith('https://')\u0026\u0026!SUPABASE_URL.includes('GANTI_')\u0026\u0026!SUPABASE_ANON_KEY.includes('GANTI_')?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;\nconst $=id=\u003edocument.getElementById(id);let currentUser=null,activeTable=null;\nconst configs={\n'Identitas Madrasah':{table:'site_settings',single:true,fields:[['school_name','Nama Madrasah','text'],['tagline','Tagline','text'],['logo_url','URL Logo (atau upload di bawah)','url'],['footer_text','Teks Footer','textarea']]},\n'Beranda':{table:'home_content',single:true,fields:[['hero_title','Judul Hero','text'],['hero_description','Deskripsi Hero','textarea'],['hero_image','URL Foto Hero','url'],['principal_name','Nama Kepala Madrasah','text'],['principal_greeting','Sambutan Kepala Madrasah','textarea'],['principal_photo','URL Foto Kepala Madrasah','url']]},\n'Profil':{table:'profile_content',single:true,fields:[['history','Sejarah','textarea'],['vision','Visi','textarea'],['mission','Misi (format JSON array)','json'],['organization_image','URL Bagan Organisasi','url']]},\n'Akademik':{table:'academic_content',fields:[['category','Kategori: Kurikulum / Program Unggulan / Sarana dan Prasarana','text'],['title','Judul','text'],['description','Deskripsi','textarea'],['image_url','URL Foto','url'],['sort_order','Urutan','number']]},\n'Tenaga Pendidik':{table:'teachers',fields:[['name','Nama','text'],['title','Gelar','text'],['position','Jabatan','text'],['subject','Bidang / Mata Pelajaran','text'],['education','Pendidikan','text'],['photo_url','URL Foto','url'],['sort_order','Urutan','number']]},\n'Prestasi':{table:'achievements',fields:[['title','Nama Prestasi','text'],['description','Deskripsi','textarea'],['image_url','URL Foto','url'],['achievement_date','Tanggal (YYYY-MM-DD)','date']]},\n'Ekstrakurikuler':{table:'extracurriculars',fields:[['title','Nama Kegiatan','text'],['description','Deskripsi','textarea'],['image_url','URL Foto','url']]},\n'Galeri':{table:'gallery',fields:[['title','Judul Foto','text'],['image_url','URL Foto','url'],['show_on_home','Tampilkan di Beranda (true/false)','text'],['sort_order','Urutan','number']]},\n'PPDB':{table:'ppdb_content',single:true,fields:[['title','Judul PPDB','text'],['description','Deskripsi','textarea'],['poster_url','URL Poster','url'],['schedule','Jadwal','textarea'],['requirements','Persyaratan (format JSON array)','json'],['registration_url','URL Pendaftaran','url']]},\n'Lokasi Kami':{table:'location_settings',single:true,fields:[['address','Alamat','textarea'],['description','Deskripsi Lokasi','textarea'],['google_maps_url','Link Google Maps','url'],['street_view_embed','URL Embed Street View / panorama','url']]},\n'Kontak':{table:'contact_settings',single:true,fields:[['description','Deskripsi Kontak','textarea'],['phone','Nomor Telepon','text'],['email','Email','email']]},\n'Media Sosial':{table:'social_media',single:true,fields:[['facebook_url','URL Facebook','url'],['instagram_url','URL Instagram','url']]},\n'Tema \u0026 Tampilan':{table:'theme_settings',single:true,fields:[['theme_name','Nama Tema','text'],['primary_color','Warna Utama (#174D38)','text'],['accent_color','Warna Aksen (#E5C982)','text'],['background_color','Warna Latar (#FFFEFA)','text']]},\n'Profil Admin':{special:'profile'},\n'Keamanan Akun':{special:'password'},\n'Pesan Pengunjung':{special:'messages'},\n'Statistik Pengunjung':{special:'stats'}\n};\nasync function init(){if(!db){$('loginStatus').textContent='Isi Project URL dan anon/publishable key pada index.html terlebih dahulu.';return;}const {data}=await db.auth.getSession();if(data.session)showApp(data.session.user);}\n$('loginForm').onsubmit=async e=\u003e{e.preventDefault();if(!db)return;const f=new FormData(e.target);$('loginStatus').textContent='Memeriksa akun...';const {data,error}=await db.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error){$('loginStatus').textContent='Login gagal. Periksa email dan password.';return;}showApp(data.user);};\nasync function showApp(user){currentUser=user;const {data:allowed,error}=await db.rpc('is_site_admin');if(error||!allowed){await db.auth.signOut();$('loginStatus').textContent='Akun ini belum diberi hak Admin. Tambahkan user ke tabel admin_users melalui SQL Editor.';return;}$('loginBox').classList.add('hidden');$('app').style.display='block';$('adminEmail').textContent=user.email;buildNav();openPage('Dashboard');}\nfunction buildNav(){const nav=$('nav');nav.innerHTML='';['Dashboard',...Object.keys(configs),'Link Website'].forEach(name=\u003e{const b=document.createElement('button');b.textContent=name;b.onclick=()=\u003eopenPage(name);nav.append(b);});}\nfunction fieldHTML(f,v=''){const [key,label,type]=f;let value=v??'';if(type==='json')value=JSON.stringify(value??[],null,2);if(typeof value==='object'\u0026\u0026type!=='json')value=JSON.stringify(value);const input=type==='textarea'||type==='json'?`\u003ctextarea name=\"${key}\" ${type==='json'?'data-json=\"1\"':''}\u003e${esc(value)}\u003c/textarea\u003e`:`\u003cinput name=\"${key}\" type=\"${type==='number'?'number':type==='date'?'date':type==='email'?'email':type==='url'?'url':'text'}\" value=\"${esc(value)}\"\u003e`;return `\u003cdiv class=\"field ${type==='textarea'||type==='json'?'wide':''}\"\u003e\u003clabel\u003e${esc(label)}\u003c/label\u003e${input}\u003c/div\u003e`;}\nfunction esc(s){return String(s??'').replace(/[\u0026\u003c\u003e\"']/g,c=\u003e({'\u0026':'\u0026amp;','\u003c':'\u0026lt;','\u003e':'\u0026gt;','\"':'\u0026quot;',\"'\":'\u0026#39;'}[c]));}\nasync function openPage(name){$('pageTitle').textContent=name;const c=$('content');c.innerHTML='';if(name==='Dashboard'){c.innerHTML=`\u003cdiv class=\"box\"\u003e\u003ch2\u003eSelamat datang di Dashboard Admin\u003c/h2\u003e\u003cp class=\"muted\"\u003eKelola konten website melalui menu di samping. Pastikan informasi yang dipublikasikan sudah benar dan resmi.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"box\"\u003e\u003cb\u003eWebsite Publik\u003c/b\u003e\u003cp\u003e\u003ca href=\"index.html\" target=\"_blank\"\u003eBuka website ↗\u003c/a\u003e\u003c/p\u003e\u003c/div\u003e`;return;}if(name==='Link Website'){c.innerHTML=`\u003cdiv class=\"box\"\u003e\u003ch3\u003eAlamat Website\u003c/h3\u003e\u003cp class=\"muted\"\u003eSetelah website dipublikasikan, masukkan alamat hosting pada README dan gunakan tautan publik tersebut.\u003c/p\u003e\u003ca href=\"index.html\" target=\"_blank\"\u003eBuka versi website saat ini ↗\u003c/a\u003e\u003c/div\u003e`;return;}const cfg=configs[name];if(cfg.special==='password'){c.innerHTML=`\u003cdiv class=\"box\"\u003e\u003ch3\u003eUbah Password\u003c/h3\u003e\u003cform id=\"passForm\"\u003e\u003cdiv class=\"field\"\u003e\u003clabel\u003ePassword baru (minimal 8 karakter)\u003c/label\u003e\u003cinput name=\"password\" type=\"password\" minlength=\"8\" required\u003e\u003c/div\u003e\u003cdiv class=\"field\"\u003e\u003clabel\u003eUlangi password baru\u003c/label\u003e\u003cinput name=\"confirm\" type=\"password\" minlength=\"8\" required\u003e\u003c/div\u003e\u003cbutton class=\"btn\"\u003ePerbarui Password\u003c/button\u003e\u003cdiv class=\"status\" id=\"specialStatus\"\u003e\u003c/div\u003e\u003c/form\u003e\u003c/div\u003e`;$('passForm').onsubmit=async e=\u003e{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm')){$('specialStatus').textContent='Konfirmasi password tidak sama.';return;}const {error}=await db.auth.updateUser({password:f.get('password')});$('specialStatus').textContent=error?'Gagal memperbarui password.':'Password berhasil diperbarui.';};return;}\nif(cfg.special==='profile'){c.innerHTML=`\u003cdiv class=\"box\"\u003e\u003ch3\u003eProfil Login Admin\u003c/h3\u003e\u003cp\u003eEmail login: ${esc(currentUser.email)}\u003c/p\u003e\u003cp class=\"muted\"\u003ePenggantian email dapat dilakukan melalui proses verifikasi Supabase Auth.\u003c/p\u003e\u003cform id=\"emailForm\"\u003e\u003cdiv class=\"field\"\u003e\u003clabel\u003eEmail baru\u003c/label\u003e\u003cinput name=\"email\" type=\"email\" required\u003e\u003c/div\u003e\u003cbutton class=\"btn\"\u003eAjukan Perubahan Email\u003c/button\u003e\u003cdiv class=\"status\" id=\"specialStatus\"\u003e\u003c/div\u003e\u003c/form\u003e\u003c/div\u003e`;$('emailForm').onsubmit=async e=\u003e{e.preventDefault();const f=new FormData(e.target);const {error}=await db.auth.updateUser({email:f.get('email')});$('specialStatus').textContent=error?'Permintaan gagal.':'Periksa email untuk konfirmasi perubahan.';};return;}\nif(cfg.special==='messages'){const {data,error}=await db.from('contact_messages').select('*').order('created_at',{ascending:false}).limit(100);c.innerHTML='\u003cdiv class=\"box\"\u003e\u003ch3\u003ePesan dari formulir kontak\u003c/h3\u003e\u003c/div\u003e';if(error){c.innerHTML+='\u003cdiv class=\"box\"\u003eTidak dapat memuat pesan.\u003c/div\u003e';return;}(data||[]).forEach(x=\u003e{const d=document.createElement('div');d.className='box';d.innerHTML=`\u003cb\u003e${esc(x.name)}\u003c/b\u003e \u003csmall\u003e${esc(x.email||'')}\u003c/small\u003e\u003cp\u003e${esc(x.message)}\u003c/p\u003e\u003csmall\u003e${esc(x.created_at)}\u003c/small\u003e`;c.append(d);});return;}\nif(cfg.special==='stats'){const {data,error}=await db.from('visitor_events').select('visitor_id,page_path,visited_at').gte('visited_at',new Date(Date.now()-30*864e5).toISOString());if(error){c.innerHTML='\u003cdiv class=\"box\"\u003eTidak dapat memuat statistik.\u003c/div\u003e';return;}const unique=new Set((data||[]).map(x=\u003ex.visitor_id)).size;c.innerHTML=`\u003cdiv class=\"box\"\u003e\u003ch3\u003e30 hari terakhir\u003c/h3\u003e\u003cp\u003eTotal tampilan halaman: \u003cb\u003e${(data||[]).length}\u003c/b\u003e\u003c/p\u003e\u003cp\u003eID pengunjung berbeda (perkiraan): \u003cb\u003e${unique}\u003c/b\u003e\u003c/p\u003e\u003cp class=\"muted\"\u003eAngka ini menghitung ID pengunjung yang dikirim browser. Pengunjung yang menghapus data browser dapat dihitung kembali.\u003c/p\u003e\u003c/div\u003e`;return;}\nactiveTable=cfg.table;let record=null;if(cfg.single){const {data,error}=await db.from(cfg.table).select('*').eq('id',1).maybeSingle();if(error){c.textContent='Gagal memuat data.';return;}record=data||{id:1};c.innerHTML=`\u003cdiv class=\"box\"\u003e\u003ch3\u003eEdit konten\u003c/h3\u003e\u003cform id=\"editForm\" class=\"editor\"\u003e${cfg.fields.map(f=\u003efieldHTML(f,record[f[0]])).join('')}\u003cdiv class=\"wide\"\u003e\u003cbutton class=\"btn\"\u003eSimpan Perubahan\u003c/button\u003e\u003cspan class=\"status\" id=\"saveStatus\"\u003e\u003c/span\u003e\u003c/div\u003e\u003c/form\u003e\u003c/div\u003e`;$('editForm').onsubmit=e=\u003esaveSingle(e,cfg,record);return;}\nconst {data,error}=await db.from(cfg.table).select('*').order('created_at',{ascending:false}).limit(200);c.innerHTML=`\u003cdiv class=\"box\"\u003e\u003cdiv class=\"bar\"\u003e\u003ch3\u003eDaftar ${esc(name)}\u003c/h3\u003e\u003cbutton class=\"btn\" id=\"add\"\u003e+ Tambah Data\u003c/button\u003e\u003c/div\u003e\u003cdiv id=\"items\"\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"box hidden\" id=\"formBox\"\u003e\u003ch3 id=\"formTitle\"\u003eTambah Data\u003c/h3\u003e\u003cform id=\"editForm\" class=\"editor\"\u003e${cfg.fields.map(f=\u003efieldHTML(f)).join('')}\u003cdiv class=\"wide\"\u003e\u003cbutton class=\"btn\"\u003eSimpan\u003c/button\u003e \u003cbutton type=\"button\" class=\"btn alt\" id=\"cancel\"\u003eBatal\u003c/button\u003e\u003cspan class=\"status\" id=\"saveStatus\"\u003e\u003c/span\u003e\u003c/div\u003e\u003c/form\u003e\u003c/div\u003e`;if(error){$('items').textContent='Gagal memuat data.';return;}const items=$('items');(data||[]).forEach(row=\u003e{const d=document.createElement('div');d.className='rowitem';const left=document.createElement('div');left.innerHTML=`\u003cb\u003e${esc(row.title||row.name||row.category||'Data')}\u003c/b\u003e\u003csmall\u003e${esc(row.description||row.subject||row.position||'')}\u003c/small\u003e`;const actions=document.createElement('div');const edit=document.createElement('button');edit.className='btn alt';edit.textContent='Edit';edit.onclick=()=\u003eshowRecordForm(cfg,row);const del=document.createElement('button');del.className='btn danger';del.textContent='Hapus';del.style.marginLeft='6px';del.onclick=()=\u003edeleteRecord(cfg,row.id);actions.append(edit,del);d.append(left,actions);items.append(d);});$('add').onclick=()=\u003eshowRecordForm(cfg,null);$('cancel').onclick=()=\u003e$('formBox').classList.add('hidden');}\nfunction showRecordForm(cfg,row){const form=$('editForm');form.innerHTML=cfg.fields.map(f=\u003efieldHTML(f,row?row[f[0]]:'')).join('')+`\u003cdiv class=\"wide\"\u003e\u003cbutton class=\"btn\"\u003eSimpan\u003c/button\u003e \u003cbutton type=\"button\" class=\"btn alt\" id=\"cancel\"\u003eBatal\u003c/button\u003e\u003cspan class=\"status\" id=\"saveStatus\"\u003e\u003c/span\u003e\u003c/div\u003e`;$('formBox').classList.remove('hidden');$('formTitle').textContent=row?'Edit Data':'Tambah Data';$('cancel').onclick=()=\u003e$('formBox').classList.add('hidden');form.onsubmit=async e=\u003e{e.preventDefault();const payload=readForm(form,cfg);const result=row?await db.from(cfg.table).update(payload).eq('id',row.id):await db.from(cfg.table).insert(payload);$('saveStatus').textContent=result.error?'Gagal menyimpan. Periksa format data.':'Data berhasil disimpan.';if(!result.error)setTimeout(()=\u003eopenPage($('pageTitle').textContent),600);};}\nfunction readForm(form,cfg){const fd=new FormData(form),out={};cfg.fields.forEach(([k,l,t])=\u003e{let v=fd.get(k);if(t==='number')v=v===''?0:Number(v);if(t==='json'){try{v=JSON.parse(v||'[]');}catch{throw new Error('Format JSON tidak valid');}}if(t==='text'\u0026\u0026v==='')v=null;out[k]=v;});return out;}\nasync function saveSingle(e,cfg,old){e.preventDefault();let payload;try{payload=readForm(e.target,cfg);}catch{$('saveStatus').textContent='Format JSON tidak valid.';return;}const {error}=await db.from(cfg.table).upsert({id:1,...payload});$('saveStatus').textContent=error?'Gagal menyimpan.':'Perubahan berhasil disimpan.';}\nasync function deleteRecord(cfg,id){if(!confirm('Hapus data ini?'))return;const {error}=await db.from(cfg.table).delete().eq('id',id);if(error)alert('Gagal menghapus data.');else openPage($('pageTitle').textContent);}\n$('logout').onclick=async()=\u003e{await db.auth.signOut();location.reload();};init();\n\u003c/script\u003e\u003c/body\u003e\u003c/html\u003e";
-let adminFrameReady=false;
-function showSiteRoute(){
-  const isAdmin=location.hash.toLowerCase()==='#admin';
-  $('publicSite').hidden=isAdmin;
-  $('adminSite').hidden=!isAdmin;
-  document.title=isAdmin?'Admin - MTs Terpadu Duri':'MTs Terpadu Duri';
-  if(isAdmin&&!adminFrameReady){ $('adminFrame').srcdoc=ADMIN_DOCUMENT; adminFrameReady=true; }
-  if(!isAdmin) window.scrollTo(0,0);
-}
-window.addEventListener('hashchange',showSiteRoute);
-showSiteRoute();
-</script>
-</body></html>
+<body class="anim-on">
+  <div id="loading-screen">
+    <div class="w-16 h-16 rounded-2xl flex items-center justify-center font-bold text-2xl mb-4 animate-bounce" style="background: var(--accent); color: var(--primary);">DU</div>
+    <p class="text-white/90 text-sm tracking-widest uppercase">MTs Terpadu Duri Darul Ulum</p>
+  </div>
+
+  <div id="toast-box" class="fixed top-5 right-5 z-[150] flex flex-col gap-2 pointer-events-none"></div>
+
+  <div class="text-white text-xs" style="background: var(--primary);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col md:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2 w-full md:w-1/2 overflow-hidden">
+        <span class="shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background: var(--accent); color: var(--primary);">
+          <i data-lucide="megaphone" class="w-3.5 h-3.5"></i> INFO
+        </span>
+        <div class="marquee-wrap flex-1"><div id="running-announcement" class="marquee-content font-medium"></div></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center md:justify-end gap-3 w-full md:w-auto">
+        <div class="flex items-center gap-1.5 text-white/90 font-medium">
+          <i data-lucide="calendar-clock" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
+          <span id="live-date"></span><span class="mx-1 opacity-40">|</span>
+          <span id="live-clock" class="font-bold tracking-wide" style="color: var(--accent);"></span>
+          <span class="text-[10px] opacity-80">WIB</span>
+        </div>
+        <div class="relative hidden sm:block">
+          <input id="global-search" type="text" placeholder="Cari info/berita..." oninput="handleGlobalSearch(this.value)"
+                 class="pl-3 pr-7 py-1 rounded-full text-xs text-gray-900 bg-white/95 outline-none w-40 focus:w-52 transition-all" />
+          <i data-lucide="search" class="w-3.5 h-3.5 text-emerald-800 absolute right-2.5 top-1.5 pointer-events-none"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header id="main-header" class="sticky top-0 z-50 transition-all duration-300">
+    <div class="header-curved max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#beranda" onclick="showPage('beranda')" class="flex items-center gap-3 shrink-0">
+          <img id="hdr-logo" src="" alt="Logo MTs Terpadu Duri Darul Ulum" class="w-12 h-12 rounded-xl object-contain bg-emerald-50 p-1 border" style="border-color: var(--accent);" />
+          <div class="leading-tight">
+            <div id="hdr-name" class="font-heading font-bold text-sm sm:text-base lg:text-lg" style="color: var(--primary);">MTs Terpadu Duri Darul Ulum</div>
+            <div id="hdr-slogan" class="text-[11px] font-semibold tracking-wider uppercase" style="color: var(--accent);">Ilmu, Akhlak, Prestasi</div>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold" style="color: var(--primary);">
+          <a href="#beranda" onclick="showPage('beranda', 'beranda')" class="hover:text-emerald-600 transition">Beranda</a>
+          <a href="#profil" onclick="showPage('profil')" class="hover:text-emerald-600 transition">Profil</a>
+          <a href="#program" onclick="showPage('program')" class="hover:text-emerald-600 transition">Program</a>
+          <a href="#kesiswaan" onclick="showPage('kesiswaan')" class="hover:text-emerald-600 transition">Kesiswaan</a>
+          <a href="#berita" onclick="showPage('beranda', 'berita')" class="hover:text-emerald-600 transition">Berita</a>
+          <a href="#galeri" onclick="showPage('beranda', 'galeri')" class="hover:text-emerald-600 transition">Galeri</a>
+          <a href="#kontak" onclick="showPage('beranda', 'kontak')" class="hover:text-emerald-600 transition">Kontak</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a href="#ppdb" onclick="showPage('ppdb')" class="btn-gold px-4 py-2 text-xs sm:text-sm inline-flex items-center gap-1.5">
+            <i data-lucide="user-plus" class="w-4 h-4"></i> PPDB
+          </a>
+          <button onclick="openAdmin()" title="Dashboard Admin" class="p-2 rounded-full border hover:bg-emerald-50 transition" style="border-color: var(--primary); color: var(--primary);">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </button>
+          <button onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-lg" style="color: var(--primary);">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav" class="hidden lg:hidden pb-4 pt-2 border-t border-emerald-900/10 space-y-1 text-sm font-semibold" style="color: var(--primary);">
+        <a href="#beranda" onclick="showPage('beranda', 'beranda'); toggleMobileNav()" class="block px-3 py-2 rounded-lg hover:bg-emerald-50">Beranda</a>
+        <a href="#profil" onclick="showPage('profil'); toggleMobileNav()" class="block px-3 py-2 rounded-lg hover:bg-emerald-50">Profil Madrasah</a>
+        <a href="#program" onclick="showPage('program'); toggleMobileNav()" class="block px-3 py-2 rounded-lg hover:bg-emerald-50">Program Unggulan</a>
+        <a href="#kesiswaan" onclick="showPage('kesiswaan'); toggleMobileNav()" class="block px-3 py-2 rounded-lg hover:bg-emerald-50">Kesiswaan</a>
+        <a href="#berita" onclick="showPage('beranda', 'berita'); toggleMobileNav()" class="block px-3 py-2 rounded-lg hover:bg-emerald-50">Berita</a>
+        <a href="#galeri" onclick="showPage('beranda', 'galeri'); toggleMobileNav()" class="block px-3 py-2 rounded-lg hover:bg-emerald-50">Galeri</a>
+        <a href="#kontak" onclick="showPage('beranda', 'kontak'); toggleMobileNav()" class="block px-3 py-2 rounded-lg hover:bg-emerald-50">Kontak</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="search-results-box" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+    <div class="card-modern p-4 border-2" style="border-color: var(--accent);">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-sm font-bold" style="color: var(--primary);">Hasil Pencarian</span>
+        <button onclick="document.getElementById('search-results-box').classList.add('hidden'); document.getElementById('global-search').value='';" class="text-xs text-red-600 font-semibold">Tutup</button>
+      </div>
+      <div id="search-results-list" class="space-y-2 text-sm"></div>
+    </div>
+  </div>
+
+  <main id="page-beranda">
+    <section id="beranda" class="relative overflow-hidden -mt-4 text-white" style="background: linear-gradient(135deg, var(--primary) 0%, #0b6e52 60%, var(--secondary) 100%);">
+      <div id="hero-bg-layer" class="absolute inset-0 bg-cover bg-center sm:bg-right transition-all duration-700"></div>
+      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(6,78,59,0.96) 0%, rgba(6,78,59,0.82) 38%, rgba(6,78,59,0.22) 68%, rgba(6,78,59,0.05) 100%);"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-12 sm:pb-20 min-h-[300px] sm:min-h-[340px] flex items-center">
+        <div class="max-w-xl space-y-3.5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-bold bg-white/15 backdrop-blur border border-white/25" style="color: var(--accent);">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> <span id="hero-badge">Madrasah Tsanawiyah Unggulan</span>
+          </div>
+          <h1 id="hero-title" class="font-heading text-2xl sm:text-4xl font-bold leading-tight">Selamat Datang di MTs Terpadu Duri Darul Ulum</h1>
+          <p id="hero-subtitle" class="text-sm sm:text-base text-emerald-50/95 leading-relaxed"></p>
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <a id="hero-cta" href="#profil" onclick="showPage('profil')" class="btn-gold px-6 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2">
+              <i data-lucide="compass" class="w-4 h-4"></i> Kenali Madrasah Kami
+            </a>
+            <a href="#ppdb" onclick="showPage('ppdb')" class="px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-white/60 hover:bg-white hover:text-emerald-900 transition inline-flex items-center gap-2">Daftar PPDB</a>
+          </div>
+          <div id="hero-indicators" class="flex items-center gap-2 pt-2"></div>
+        </div>
+      </div>
+      <div class="hero-curve-bottom">
+        <svg viewBox="0 0 1440 70" class="w-full h-10 sm:h-12" preserveAspectRatio="none">
+          <path id="hero-wave-path" d="M0,32 C360,82 1080,-18 1440,32 L1440,70 L0,70 Z" fill="#f8faf8"></path>
+        </svg>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-10">
+      <div id="features-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="card-modern overflow-hidden grid lg:grid-cols-12">
+        <div class="lg:col-span-4 p-6 flex flex-col items-center justify-center" style="background: linear-gradient(160deg, var(--primary), #0b6e52);">
+          <img id="hm-photo" src="" alt="Kepala Madrasah" class="w-56 h-64 object-cover rounded-2xl border-4 shadow-xl" style="border-color: var(--accent);" />
+          <div class="text-center text-white mt-4">
+            <h3 id="hm-name" class="font-bold text-lg"></h3>
+            <p id="hm-role" class="text-xs font-semibold" style="color: var(--accent);"></p>
+          </div>
+        </div>
+        <div class="lg:col-span-8 p-6 sm:p-10 flex flex-col justify-center space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Sambutan Kepala Madrasah</span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold" style="color: var(--primary);">Assalamu'alaikum Warahmatullahi Wabarakatuh</h2>
+          <p id="hm-message" class="text-sm sm:text-base leading-relaxed whitespace-pre-line" style="color: var(--muted);"></p>
+          <div class="pt-2">
+            <button onclick="showPage('profil')" class="btn-primary px-6 py-2.5 text-sm inline-flex items-center gap-2">
+              Baca Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16" style="background: rgba(16,185,129,0.05);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Keunggulan Akademik & Karakter</span>
+          <h2 class="font-heading text-3xl font-bold mt-1" style="color: var(--primary);">Program Unggulan</h2>
+        </div>
+        <div id="programs-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <section id="berita" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Informasi Terkini</span>
+          <h2 class="font-heading text-3xl font-bold mt-1" style="color: var(--primary);">Berita Terbaru</h2>
+        </div>
+        <button onclick="openAllNewsModal()" class="btn-primary px-5 py-2 text-xs sm:text-sm inline-flex items-center gap-2 self-start sm:self-auto">
+          Lihat Semua <i data-lucide="newspaper" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="grid lg:grid-cols-12 gap-8">
+        <div id="news-latest-grid" class="lg:col-span-8 grid sm:grid-cols-2 gap-6"></div>
+        <aside class="lg:col-span-4 space-y-4">
+          <div class="card-modern p-5">
+            <h3 class="font-bold text-base mb-4 flex items-center gap-2" style="color: var(--primary);">
+              <i data-lucide="flame" class="w-5 h-5" style="color: var(--accent);"></i> Berita Terpopuler
+            </h3>
+            <div id="news-popular-list" class="space-y-3"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="py-16 text-white" style="background: linear-gradient(135deg, var(--primary), #085d46);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden border-4 shadow-2xl bg-white/10 cursor-pointer" style="border-color: var(--accent);" onclick="openLightbox(getActivePPDBPoster(), 'Poster PPDB MTs Terpadu Duri Darul Ulum')">
+            <img id="home-ppdb-poster" src="" alt="Poster PPDB" class="w-full aspect-[3/4] object-cover" />
+            <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-2" id="ppdb-poster-dots"></div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-block px-4 py-1 rounded-full text-xs font-bold" style="background: var(--accent); color: var(--primary);">
+            PPDB / PSB Online <span id="home-ppdb-year"></span>
+          </span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold">Penerimaan Peserta Didik Baru</h2>
+          <p id="home-ppdb-schedule" class="text-emerald-50/90 text-sm sm:text-base leading-relaxed"></p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a id="home-ppdb-reg-btn" href="#" target="_blank" class="btn-gold px-7 py-3 text-sm inline-flex items-center gap-2">Daftar Sekarang</a>
+            <button onclick="showPage('ppdb')" class="px-7 py-3 rounded-full text-sm font-semibold border border-white/60 hover:bg-white hover:text-emerald-900 transition">Informasi PPDB Lengkap</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeri" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="text-center mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Dokumentasi Madrasah</span>
+        <h2 class="font-heading text-3xl font-bold mt-1" style="color: var(--primary);">Galeri Kegiatan</h2>
+      </div>
+      <div id="gallery-filters" class="flex flex-wrap justify-center gap-2 mb-8"></div>
+      <div id="gallery-masonry" class="masonry"></div>
+    </section>
+
+    <section id="kontak" class="py-16" style="background: rgba(6,78,59,0.04);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="card-modern p-6 flex flex-col sm:flex-row items-center gap-5">
+            <div class="social-3d social-3d-fb w-16 h-16 text-white shrink-0">
+              <svg viewBox="0 0 64 64" class="w-11 h-11"><path fill="#ffffff" d="M38.5 54V35.2h6.3l.9-7.3h-7.2v-4.7c0-2.1.6-3.6 3.6-3.6h3.9v-6.5c-.7-.1-3-.3-5.7-.3-5.7 0-9.6 3.5-9.6 9.9v5.2H21v7.3h6.2V54h11.3z"/></svg>
+            </div>
+            <div class="flex-1 text-center sm:text-left">
+              <h3 class="font-bold text-lg" id="social-fb-name">MTs Terpadu Duri Darul Ulum</h3>
+              <a id="social-fb-link" href="#" target="_blank" class="btn-primary px-5 py-2 text-xs inline-flex items-center gap-1.5 mt-2">Ikuti Facebook</a>
+            </div>
+          </div>
+          <div class="card-modern p-6 flex flex-col sm:flex-row items-center gap-5">
+            <div class="social-3d social-3d-ig w-16 h-16 text-white shrink-0">
+              <svg viewBox="0 0 64 64" class="w-11 h-11"><rect x="13" y="13" width="38" height="38" rx="11" fill="none" stroke="#ffffff" stroke-width="4.5"/><circle cx="32" cy="32" r="9.2" fill="none" stroke="#ffffff" stroke-width="4.5"/><circle cx="44.2" cy="19.8" r="2.8" fill="#ffffff"/></svg>
+            </div>
+            <div class="flex-1 text-center sm:text-left">
+              <h3 class="font-bold text-lg" id="social-ig-name">@mtsdu_duri</h3>
+              <a id="social-ig-link" href="#" target="_blank" class="btn-primary px-5 py-2 text-xs inline-flex items-center gap-1.5 mt-2">Kunjungi Instagram</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-6 card-modern overflow-hidden flex flex-col">
+            <div class="p-5 flex items-center justify-between border-b border-emerald-900/10">
+              <div>
+                <h3 class="font-bold text-lg" style="color: var(--primary);">Lokasi Madrasah</h3>
+                <p id="map-address" class="text-xs" style="color: var(--muted);"></p>
+              </div>
+              <a id="map-external-btn" href="#" target="_blank" class="btn-gold px-4 py-2 text-xs shrink-0">Petunjuk Arah</a>
+            </div>
+            <iframe id="gmap-iframe" class="w-full h-80 flex-1 border-0" loading="lazy"></iframe>
+          </div>
+          <form onsubmit="submitContactMsg(event)" class="lg:col-span-6 card-modern p-6 sm:p-8 space-y-4">
+            <h3 class="font-bold text-xl" style="color: var(--primary);">Kirim Pesan</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <input id="c-name" required class="adm-input" placeholder="Nama Lengkap" />
+              <input id="c-email" type="email" required class="adm-input" placeholder="Email Anda" />
+            </div>
+            <input id="c-subject" required class="adm-input" placeholder="Subjek Pesan" />
+            <textarea id="c-body" rows="4" required class="adm-input" placeholder="Tulis pesan atau pertanyaan Anda..."></textarea>
+            <button type="submit" class="btn-primary px-7 py-3 text-sm inline-flex items-center gap-2">Kirim Pesan</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="page-profil" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+    <div class="flex items-center justify-between">
+      <h1 class="font-heading text-3xl sm:text-4xl font-bold" style="color: var(--primary);">Profil Madrasah</h1>
+      <button onclick="showPage('beranda')" class="text-sm font-semibold underline" style="color: var(--secondary);">← Kembali ke Beranda</button>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="card-modern p-6 space-y-2"><h2 class="font-bold text-xl" style="color: var(--primary);">Sejarah Madrasah</h2><p id="prof-history" class="text-sm leading-relaxed" style="color: var(--muted);"></p></div>
+      <div class="card-modern p-6 space-y-2"><h2 class="font-bold text-xl" style="color: var(--primary);">Visi & Misi</h2><p id="prof-visimisi" class="text-sm leading-relaxed whitespace-pre-line" style="color: var(--muted);"></p></div>
+      <div class="card-modern p-6 space-y-2"><h2 class="font-bold text-xl" style="color: var(--primary);">Identitas Madrasah</h2><p id="prof-identity" class="text-sm leading-relaxed whitespace-pre-line" style="color: var(--muted);"></p></div>
+      <div class="card-modern p-6 space-y-2"><h2 class="font-bold text-xl" style="color: var(--primary);">Sarana & Prasarana</h2><p id="prof-facilities" class="text-sm leading-relaxed whitespace-pre-line" style="color: var(--muted);"></p></div>
+    </div>
+  </section>
+
+  <section id="page-program" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+    <div class="flex items-center justify-between">
+      <h1 class="font-heading text-3xl sm:text-4xl font-bold" style="color: var(--primary);">Program Unggulan</h1>
+      <button onclick="showPage('beranda')" class="text-sm font-semibold underline" style="color: var(--secondary);">← Kembali</button>
+    </div>
+    <div id="programs-page-grid" class="grid sm:grid-cols-2 gap-6"></div>
+  </section>
+
+  <section id="page-kesiswaan" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+    <div class="flex items-center justify-between">
+      <h1 class="font-heading text-3xl sm:text-4xl font-bold" style="color: var(--primary);">Kesiswaan & Ekstrakurikuler</h1>
+      <button onclick="showPage('beranda')" class="text-sm font-semibold underline" style="color: var(--secondary);">← Kembali</button>
+    </div>
+    <div class="card-modern p-8 space-y-3">
+      <h2 class="font-bold text-xl" style="color: var(--primary);">Pembinaan Karakter, OSIM & Ekstrakurikuler</h2>
+      <p id="kesiswaan-desc" class="text-sm leading-relaxed whitespace-pre-line" style="color: var(--muted);"></p>
+    </div>
+  </section>
+
+  <section id="page-ppdb" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+    <div class="flex items-center justify-between">
+      <h1 class="font-heading text-3xl sm:text-4xl font-bold" style="color: var(--primary);">Informasi PPDB / PSB Online</h1>
+      <button onclick="showPage('beranda')" class="text-sm font-semibold underline" style="color: var(--secondary);">← Kembali</button>
+    </div>
+    <div class="grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-5">
+        <img id="ppdb-page-poster" src="" alt="Poster PPDB" class="w-full rounded-3xl shadow-xl border-4 cursor-pointer" style="border-color: var(--accent);" onclick="openLightbox(this.src, 'Poster PPDB')" />
+      </div>
+      <div class="lg:col-span-7 card-modern p-6 sm:p-8 space-y-5">
+        <div><h2 class="font-bold text-lg" style="color: var(--primary);">Jadwal Pendaftaran</h2><p id="ppdb-page-schedule" class="text-sm" style="color: var(--muted);"></p></div>
+        <div><h2 class="font-bold text-lg" style="color: var(--primary);">Persyaratan</h2><p id="ppdb-page-req" class="text-sm whitespace-pre-line" style="color: var(--muted);"></p></div>
+        <div><h2 class="font-bold text-lg" style="color: var(--primary);">Alur Pendaftaran</h2><p id="ppdb-page-flow" class="text-sm whitespace-pre-line" style="color: var(--muted);"></p></div>
+        <a id="ppdb-page-btn" href="#" target="_blank" class="btn-gold px-8 py-3 text-sm inline-flex items-center gap-2">Daftar Sekarang</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-white pt-14 pb-8 mt-8" style="background: var(--footer-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10 pb-10 border-b border-white/15">
+      <div class="space-y-3">
+        <h3 id="ftr-name" class="font-heading text-xl font-bold" style="color: var(--accent);">MTs Terpadu Duri Darul Ulum</h3>
+        <p id="ftr-address" class="text-xs text-emerald-100/85 leading-relaxed"></p>
+        <p class="text-xs text-emerald-100/85">Telp/WA: <span id="ftr-phone"></span></p>
+      </div>
+      <div class="space-y-2 text-sm">
+        <h4 class="font-bold mb-3" style="color: var(--accent);">Tautan Cepat</h4>
+        <a href="#beranda" onclick="showPage('beranda')" class="block hover:text-amber-300">Beranda</a>
+        <a href="#profil" onclick="showPage('profil')" class="block hover:text-amber-300">Profil Madrasah</a>
+        <a href="#ppdb" onclick="showPage('ppdb')" class="block hover:text-amber-300">PPDB / PSB Online</a>
+        <button onclick="openAdmin()" class="block hover:text-amber-300">Login Dashboard Admin</button>
+      </div>
+      <div class="rounded-2xl p-5 bg-white/10 border border-white/15 space-y-2">
+        <div class="flex items-center gap-2 text-xs uppercase tracking-wider font-bold" style="color: var(--accent);">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Statistik Pengunjung
+        </div>
+        <div class="text-3xl font-bold" id="ftr-total-visitors">0</div>
+        <div class="text-xs text-emerald-100/80">Total Kunjungan • Hari Ini: <strong id="ftr-today-visitors">0</strong></div>
+      </div>
+    </div>
+    <div class="text-center text-xs text-emerald-100/70 pt-6">
+      &copy; <span id="ftr-year"></span> <span id="ftr-copy-name">MTs Terpadu Duri Darul Ulum</span>. Seluruh Hak Cipta Dilindungi.
+    </div>
+  </footer>
+
+  <button id="back-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full hidden items-center justify-center text-white shadow-xl" style="background: var(--primary); border: 2px solid var(--accent);">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <div id="lightbox" class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/90 p-4" onclick="closeLightbox()">
+    <div class="max-w-4xl w-full text-center" onclick="event.stopPropagation()">
+      <img id="lb-img" src="" class="max-h-[82vh] mx-auto rounded-2xl object-contain" />
+      <p id="lb-cap" class="text-white text-sm mt-3"></p>
+    </div>
+  </div>
+
+  <div id="news-modal" class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/75 p-4" onclick="this.classList.add('hidden')">
+    <div class="bg-white text-gray-900 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-4" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-start gap-4">
+        <span id="nm-cat" class="text-xs font-bold uppercase px-3 py-1 rounded-full bg-emerald-100 text-emerald-800"></span>
+        <button onclick="document.getElementById('news-modal').classList.add('hidden')" class="p-1.5 rounded-full hover:bg-gray-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <h2 id="nm-title" class="font-heading text-2xl sm:text-3xl font-bold text-emerald-950"></h2>
+      <div id="nm-meta" class="text-xs text-gray-500"></div>
+      <img id="nm-img" src="" class="w-full h-64 sm:h-80 object-cover rounded-2xl" />
+      <p id="nm-body" class="text-sm sm:text-base leading-relaxed whitespace-pre-line text-gray-700"></p>
+    </div>
+  </div>
+
+  <div id="admin-modal" class="fixed inset-0 z-[130] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-2 sm:p-5">
+    <div class="bg-slate-50 text-slate-900 rounded-3xl w-full max-w-6xl max-h-[94vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 text-white" style="background: var(--primary);">
+        <div class="flex items-center gap-2 font-bold">
+          <i data-lucide="layout-dashboard" class="w-5 h-5" style="color: var(--accent);"></i> Dashboard Admin — MTs Terpadu Duri Darul Ulum
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="adm-logout-btn" onclick="admLogout()" class="hidden text-xs px-3 py-1.5 rounded-lg bg-red-600 text-white">Keluar</button>
+          <button onclick="document.getElementById('admin-modal').classList.add('hidden')" class="p-1.5 hover:bg-white/10 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+      </div>
+      <div id="adm-login" class="p-10 flex items-center justify-center">
+        <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-sm space-y-4 border">
+          <h3 class="font-bold text-xl text-center" style="color: var(--primary);">Login Administrator</h3>
+          <p class="text-xs text-center text-gray-500">Login lokal awal: <code>admin</code> / <code>admin123</code></p>
+          <input id="adm-user" class="adm-input" placeholder="Username / Email" />
+          <input id="adm-pass" type="password" class="adm-input" placeholder="Password" />
+          <button onclick="admLogin()" class="btn-primary w-full py-2.5 text-sm">Masuk</button>
+        </div>
+      </div>
+      <div id="adm-workspace" class="hidden flex-1 overflow-hidden flex flex-col md:flex-row">
+        <aside class="md:w-56 bg-white border-b md:border-b-0 md:border-r p-3 flex md:flex-col gap-1 overflow-x-auto text-xs font-semibold">
+          <button onclick="admTab('dashboard')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">📊 Dashboard & Statistik</button>
+          <button onclick="admTab('identity')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">🏫 Identitas & Top Bar</button>
+          <button onclick="admTab('headmaster')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">👤 Kepala Madrasah</button>
+          <button onclick="admTab('hero')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">🖼️ Banner & Keunggulan</button>
+          <button onclick="admTab('news')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">📰 Berita</button>
+          <button onclick="admTab('ppdb')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">🎓 PPDB & Poster</button>
+          <button onclick="admTab('gallery')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">📸 Galeri Kegiatan</button>
+          <button onclick="admTab('theme')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">🎨 Tema & Font</button>
+          <button onclick="admTab('integrations')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">🌐 Maps, Sosmed & SB</button>
+          <button onclick="admTab('messages')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">✉️ Pesan Masuk</button>
+        </aside>
+        <div id="adm-content" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function svgPlaceholder(label, c1 = "#064e3b", c2 = "#10b981") {
+      const s = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="550" viewBox="0 0 800 550"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="550" fill="url(#g)"/><text x="400" y="268" text-anchor="middle" fill="#ffffff" font-size="30" font-family="sans-serif" font-weight="bold">${label}</text><text x="400" y="308" text-anchor="middle" fill="#d4af37" font-size="18" font-family="sans-serif">Unggah Foto Resmi di Dashboard Admin</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
+    }
+
+    const THEME_PRESETS = {
+      greenGold: { name: "Green Gold Premium", primary: "#064e3b", secondary: "#10b981", accent: "#d4af37", bg: "#f8faf8", surface: "#ffffff", text: "#0f1f1a", muted: "#4b635b", navbarBg: "#ffffff", btnBg: "#d4af37", btnText: "#064e3b", footerBg: "#053b2c" },
+      emerald: { name: "Green Emerald", primary: "#047857", secondary: "#34d399", accent: "#fbbf24", bg: "#f0fdf4", surface: "#ffffff", text: "#064e3b", muted: "#4b5563", navbarBg: "#ffffff", btnBg: "#fbbf24", btnText: "#064e3b", footerBg: "#064e3b" },
+      darkMode: { name: "Dark Mode", primary: "#064e3b", secondary: "#10b981", accent: "#d4af37", bg: "#0b1411", surface: "#13221d", text: "#f1f5f9", muted: "#94a3b8", navbarBg: "#0f1d18", btnBg: "#d4af37", btnText: "#064e3b", footerBg: "#050a08" }
+    };
+    const FONT_OPTIONS = ["Poppins", "Inter", "Roboto", "Montserrat", "Nunito", "Open Sans", "Lato", "Playfair Display"];
+
+    const DEFAULT_DATA = {
+      adminAuth: { username: "admin", password: "password123" },
+      supabase: { url: "", anonKey: "" },
+      site: {
+        name: "MTs Terpadu Duri Darul Ulum",
+        slogan: "Ilmu, Akhlak, Prestasi",
+        announcement: "Selamat Datang di Website Resmi MTs Terpadu Duri Darul Ulum • Informasi PPDB/PSB Online dapat diakses melalui menu PPDB.",
+        logo: svgPlaceholder("DU", "#064e3b", "#047857"),
+        favicon: "",
+        address: "Duri, Bengkalis, Riau, Indonesia",
+        phone: "0812-0000-0000",
+        email: "info@mtsduridarululum.sch.id",
+        mapsQuery: "MTs Terpadu Duri Darul Ulum, Duri, Riau",
+        fbUrl: "https://facebook.com/",
+        igUrl: "https://instagram.com/",
+        igHandle: "@mtsdu_duri"
+      },
+      theme: { ...THEME_PRESETS.greenGold, fontHeading: "Playfair Display", fontBody: "Poppins", fontNav: "Poppins", anim: true },
+      heroSlides: [
+        { title: "Selamat Datang di MTs Terpadu Duri Darul Ulum", subtitle: "Membentuk generasi berilmu pengetahuan, berakhlak mulia, dan siap berprestasi.", image: svgPlaceholder("Gedung & Siswa Madrasah") },
+        { title: "Ilmu, Akhlak, Prestasi", subtitle: "Lingkungan belajar nyaman, ramah anak, dan terintegrasi teknologi digital.", image: svgPlaceholder("Kegiatan Belajar Mengajar", "#053b2c", "#d4af37") }
+      ],
+      features: [
+        { icon: "graduation-cap", title: "Pendidikan Berkualitas", desc: "Kurikulum terpadu akademik & keagamaan." },
+        { icon: "heart-handshake", title: "Berakhlak Mulia", desc: "Pembiasaan adab dan nilai-nilai Islami." },
+        { icon: "trophy", title: "Berprestasi", desc: "Meraih capaian akademik & nonakademik." },
+        { icon: "trees", title: "Lingkungan Nyaman", desc: "Suasana asri, bersih, dan kondusif." }
+      ],
+      headmaster: {
+        name: "Nama Kepala Madrasah, S.Pd.I / M.Pd.",
+        role: "Kepala MTs Terpadu Duri Darul Ulum",
+        photo: svgPlaceholder("Foto Kepala Madrasah"),
+        message: "Puji syukur ke hadirat Allah SWT atas segala limpahan rahmat dan karunia-Nya. Website resmi ini hadir sebagai media informasi dan komunikasi MTs Terpadu Duri Darul Ulum."
+      },
+      programs: [
+        { icon: "book-open", title: "Tahfidz Al-Qur'an", desc: "Program bimbingan hafalan Al-Qur'an secara terstruktur." },
+        { icon: "laptop", title: "Literasi Digital", desc: "Pemanfaatan teknologi informasi dalam pembelajaran modern." },
+        { icon: "award", title: "Prestasi Akademik & Nonakademik", desc: "Pembinaan olimpiade, seni, dan olahraga siswa." },
+        { icon: "users", title: "Ekstrakurikuler Lengkap", desc: "Pramuka, keagamaan, olahraga, dan pengembangan bakat." }
+      ],
+      profile: {
+        history: "Tambahkan sejarah resmi MTs Terpadu Duri Darul Ulum melalui Dashboard Admin.",
+        visimisi: "Visi: Unggul dalam iman, ilmu, dan amal.\nMisi: Menyelenggarakan pendidikan terpadu yang berkualitas.",
+        identity: "Nama: MTs Terpadu Duri Darul Ulum\nLokasi: Duri, Bengkalis, Riau",
+        facilities: "Ruang kelas nyaman, laboratorium komputer, perpustakaan, mushalla.",
+        kesiswaan: "Pembinaan karakter, OSIM, Pramuka, dan ekstrakurikuler siswa."
+      },
+      news: [
+        { id: 1, title: "Pembukaan Informasi Website Resmi Madrasah", category: "Pengumuman", date: "2026-12-26", views: 42, author: "Admin Madrasah", image: svgPlaceholder("Berita Madrasah"), content: "Website resmi MTs Terpadu Duri Darul Ulum kini hadir." },
+        { id: 2, title: "Informasi Penerimaan Peserta Didik Baru (PPDB)", category: "PPDB", date: "2026-12-25", views: 68, author: "Panitia PPDB", image: svgPlaceholder("Informasi PPDB"), content: "Informasi lengkap jadwal dan persyaratan PPDB tersedia di halaman PPDB." }
+      ],
+      ppdb: {
+        year: "2027/2028",
+        schedule: "Tambahkan jadwal pendaftaran gelombang resmi melalui Dashboard Admin.",
+        requirements: "1. Fotokopi Akta Kelahiran\n2. Fotokopi Kartu Keluarga\n3. Rapor / SKL",
+        flow: "1. Daftar Online\n2. Verifikasi Berkas\n3. Seleksi & Daftar Ulang",
+        registerUrl: "#",
+        posters: [svgPlaceholder("Poster PPDB Utama", "#064e3b", "#d4af37")]
+      },
+      gallery: [
+        { category: "KBM", caption: "Kegiatan belajar mengajar", image: svgPlaceholder("KBM di Kelas") },
+        { category: "Pramuka", caption: "Kegiatan Pramuka", image: svgPlaceholder("Kegiatan Pramuka") },
+        { category: "Keagamaan", caption: "Kegiatan keagamaan", image: svgPlaceholder("Kegiatan Keagamaan") }
+      ],
+      messages: [],
+      stats: { totalVisits: 0, todayVisits: 0, uniqueVisitors: 0, lastDate: "" }
+    };
+
+    const STORE_KEY = "mts_duri_darul_ulum_v1";
+    let db = loadData();
+    let slideIdx = 0;
+    let posterIdx = 0;
+    let galFilter = "Semua";
+    let admLogged = false;
+
+    function loadData() {
+      try {
+        const s = localStorage.getItem(STORE_KEY);
+        if (s) return { ...DEFAULT_DATA, ...JSON.parse(s) };
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+    function saveData() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
+      catch (e) { toast("Penyimpanan lokal penuh.", true); }
+    }
+    function toast(msg, err = false) {
+      const box = document.getElementById("toast-box");
+      const el = document.createElement("div");
+      el.className = "px-4 py-3 rounded-xl text-xs font-semibold text-white shadow-xl pointer-events-auto";
+      el.style.background = err ? "#b91c1c" : "#065f46";
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+    function getActivePPDBPoster() {
+      const list = db.ppdb?.posters || [];
+      return list.length ? list[posterIdx % list.length] : svgPlaceholder("Poster PPDB");
+    }
+    function updateClockWIB() {
+      const now = new Date();
+      document.getElementById("live-date").textContent = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
+      document.getElementById("live-clock").textContent = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now).replace(/\./g, ":");
+    }
+    function applyTheme(t = db.theme) {
+      const r = document.documentElement.style;
+      r.setProperty("--primary", t.primary); r.setProperty("--secondary", t.secondary); r.setProperty("--accent", t.accent);
+      r.setProperty("--bg", t.bg); r.setProperty("--surface", t.surface); r.setProperty("--text", t.text); r.setProperty("--muted", t.muted);
+      r.setProperty("--navbar-bg", t.navbarBg); r.setProperty("--btn-bg", t.btnBg); r.setProperty("--btn-text", t.btnText); r.setProperty("--footer-bg", t.footerBg);
+      r.setProperty("--font-heading", `'${t.fontHeading}', serif`); r.setProperty("--font-body", `'${t.fontBody}', system-ui, sans-serif`); r.setProperty("--font-nav", `'${t.fontNav}', system-ui, sans-serif`);
+      document.getElementById("hero-wave-path").setAttribute("fill", t.bg);
+      document.body.classList.toggle("anim-on", t.anim !== false);
+    }
+    function recordVisitor() {
+      const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date());
+      if (db.stats.lastDate !== today) { db.stats.todayVisits = 0; db.stats.lastDate = today; }
+      db.stats.totalVisits = (db.stats.totalVisits || 0) + 1;
+      db.stats.todayVisits = (db.stats.todayVisits || 0) + 1;
+      if (!sessionStorage.getItem("mts_unique_session")) {
+        db.stats.uniqueVisitors = (db.stats.uniqueVisitors || 0) + 1;
+        sessionStorage.setItem("mts_unique_session", "1");
+      }
+      saveData();
+    }
+    function applyFavicon() {
+      const fav = document.getElementById("site-favicon");
+      const href = db.site.favicon || db.site.logo;
+      if (fav && href) fav.href = href;
+    }
+
+    function renderAll() {
+      document.getElementById("running-announcement").textContent = db.site.announcement;
+      document.getElementById("hdr-logo").src = db.site.logo;
+      applyFavicon();
+      document.getElementById("hdr-name").textContent = db.site.name;
+      document.getElementById("hdr-slogan").textContent = db.site.slogan;
+      document.getElementById("ftr-name").textContent = db.site.name;
+      document.getElementById("ftr-copy-name").textContent = db.site.name;
+      document.getElementById("ftr-address").textContent = db.site.address;
+      document.getElementById("ftr-phone").textContent = db.site.phone;
+      document.getElementById("ftr-year").textContent = new Date().getFullYear();
+      document.getElementById("ftr-total-visitors").textContent = db.stats.totalVisits || 0;
+      document.getElementById("ftr-today-visitors").textContent = db.stats.todayVisits || 0;
+
+      const slide = db.heroSlides[slideIdx % db.heroSlides.length];
+      document.getElementById("hero-bg-layer").style.backgroundImage = `url("${slide.image}")`;
+      document.getElementById("hero-title").textContent = slide.title;
+      document.getElementById("hero-subtitle").textContent = slide.subtitle;
+      document.getElementById("hero-indicators").innerHTML = db.heroSlides.map((_, i) =>
+        `<button onclick="slideIdx=${i}; renderAll();" class="h-2 rounded-full transition-all ${i === slideIdx % db.heroSlides.length ? 'w-7 bg-amber-400' : 'w-2 bg-white/50'}"></button>`
+      ).join("");
+
+      const palettes = [
+        { bg: "linear-gradient(135deg, #059669, #34d399)", cls: "icon-3d-emerald" },
+        { bg: "linear-gradient(135deg, #d97706, #fbbf24)", cls: "icon-3d-gold" },
+        { bg: "linear-gradient(135deg, #0284c7, #38bdf8)", cls: "icon-3d-sky" },
+        { bg: "linear-gradient(135deg, #0d9488, #a3e635)", cls: "icon-3d-teal" }
+      ];
+      document.getElementById("features-grid").innerHTML = db.features.map((f, idx) => {
+        const p = palettes[idx % palettes.length];
+        return `<div class="card-modern p-5 text-center space-y-2.5"><div class="icon-badge ${p.cls} w-14 h-14 rounded-2xl mx-auto text-white" style="background: ${p.bg};"><i data-lucide="${f.icon}" class="w-7 h-7 relative z-10"></i></div><h3 class="font-bold text-sm" style="color: var(--primary);">${f.title}</h3><p class="text-xs" style="color: var(--muted);">${f.desc}</p></div>`;
+      }).join("");
+
+      document.getElementById("hm-photo").src = db.headmaster.photo;
+      document.getElementById("hm-name").textContent = db.headmaster.name;
+      document.getElementById("hm-role").textContent = db.headmaster.role;
+      document.getElementById("hm-message").textContent = db.headmaster.message;
+
+      const progHTML = db.programs.map((p, idx) => {
+        const pal = palettes[idx % palettes.length];
+        return `<div class="card-modern p-6 text-center space-y-3"><div class="icon-badge ${pal.cls} w-14 h-14 rounded-2xl mx-auto text-white" style="background: ${pal.bg};"><i data-lucide="${p.icon}" class="w-7 h-7 relative z-10"></i></div><h3 class="font-bold text-lg" style="color: var(--primary);">${p.title}</h3><p class="text-sm" style="color: var(--muted);">${p.desc}</p></div>`;
+      }).join("");
+      document.getElementById("programs-grid").innerHTML = progHTML;
+      document.getElementById("programs-page-grid").innerHTML = progHTML;
+
+      document.getElementById("news-latest-grid").innerHTML = db.news.map(n => `
+        <article class="card-modern overflow-hidden flex flex-col">
+          <img src="${n.image}" class="w-full h-44 object-cover" />
+          <div class="p-5 flex flex-col flex-1 space-y-2">
+            <div class="flex justify-between text-[11px] font-semibold"><span style="color: var(--secondary);">${n.category}</span><span style="color: var(--muted);">${n.date}</span></div>
+            <h3 class="font-bold text-base leading-snug" style="color: var(--primary);">${n.title}</h3>
+            <p class="text-xs line-clamp-2 flex-1" style="color: var(--muted);">${n.content}</p>
+            <button onclick="openNewsDetail(${n.id})" class="text-xs font-bold inline-flex items-center gap-1 pt-2" style="color: var(--primary);">Baca Selengkapnya <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+          </div>
+        </article>`).join("");
+
+      const popular = [...db.news].sort((a, b) => (b.views || 0) - (a.views || 0));
+      document.getElementById("news-popular-list").innerHTML = popular.map((n, i) => `
+        <div onclick="openNewsDetail(${n.id})" class="flex items-start gap-3 cursor-pointer p-2 rounded-xl hover:bg-emerald-50/60 transition">
+          <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center font-bold text-xs text-white" style="background: var(--primary);">${i + 1}</span>
+          <div><div class="text-xs font-bold leading-snug" style="color: var(--primary);">${n.title}</div><div class="text-[11px]" style="color: var(--muted);">${n.views || 0} dibaca • ${n.date}</div></div>
+        </div>`).join("");
+
+      const poster = getActivePPDBPoster();
+      document.getElementById("home-ppdb-poster").src = poster;
+      document.getElementById("ppdb-page-poster").src = poster;
+      document.getElementById("home-ppdb-year").textContent = db.ppdb.year;
+      document.getElementById("home-ppdb-schedule").textContent = db.ppdb.schedule;
+      document.getElementById("home-ppdb-reg-btn").href = db.ppdb.registerUrl || "#";
+      document.getElementById("ppdb-page-schedule").textContent = db.ppdb.schedule;
+      document.getElementById("ppdb-page-req").textContent = db.ppdb.requirements;
+      document.getElementById("ppdb-page-flow").textContent = db.ppdb.flow;
+      document.getElementById("ppdb-page-btn").href = db.ppdb.registerUrl || "#";
+
+      const cats = ["Semua", ...new Set(db.gallery.map(g => g.category))];
+      document.getElementById("gallery-filters").innerHTML = cats.map(c => `<button onclick="galFilter='${c}'; renderAll();" class="px-4 py-1.5 rounded-full text-xs font-semibold transition ${galFilter === c ? 'btn-primary' : 'card-modern'}">${c}</button>`).join("");
+      const gList = galFilter === "Semua" ? db.gallery : db.gallery.filter(g => g.category === galFilter);
+      document.getElementById("gallery-masonry").innerHTML = gList.map(g => `<div class="masonry-item card-modern overflow-hidden cursor-pointer" onclick="openLightbox('${g.image}', '${g.caption}')"><img src="${g.image}" class="w-full object-cover" /><div class="p-3 flex justify-between items-center text-xs"><span class="font-semibold" style="color: var(--primary);">${g.caption}</span><span class="font-bold" style="color: var(--accent);">${g.category}</span></div></div>`).join("");
+
+      document.getElementById("prof-history").textContent = db.profile.history;
+      document.getElementById("prof-visimisi").textContent = db.profile.visimisi;
+      document.getElementById("prof-identity").textContent = db.profile.identity;
+      document.getElementById("prof-facilities").textContent = db.profile.facilities;
+      document.getElementById("kesiswaan-desc").textContent = db.profile.kesiswaan;
+
+      document.getElementById("social-fb-name").textContent = db.site.name;
+      document.getElementById("social-fb-link").href = db.site.fbUrl;
+      document.getElementById("social-ig-name").textContent = db.site.igHandle;
+      document.getElementById("social-ig-link").href = db.site.igUrl;
+      document.getElementById("map-address").textContent = db.site.address;
+      const q = encodeURIComponent(db.site.mapsQuery || db.site.address);
+      document.getElementById("gmap-iframe").src = `https://maps.google.com/maps?q=${q}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      document.getElementById("map-external-btn").href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function showPage(page, sectionId = null) {
+      ["beranda", "profil", "program", "kesiswaan", "ppdb"].forEach(p => {
+        document.getElementById("page-" + p).classList.toggle("hidden", p !== page);
+      });
+      if (sectionId) {
+        requestAnimationFrame(() => {
+          const target = document.getElementById(sectionId);
+          if (target) { target.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        return;
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function toggleMobileNav() { document.getElementById("mobile-nav").classList.toggle("hidden"); }
+    function openLightbox(src, cap) { document.getElementById("lb-img").src = src; document.getElementById("lb-cap").textContent = cap || ""; const el = document.getElementById("lightbox"); el.classList.remove("hidden"); el.classList.add("flex"); }
+    function closeLightbox() { const el = document.getElementById("lightbox"); el.classList.add("hidden"); el.classList.remove("flex"); }
+    function openNewsDetail(id) {
+      const n = db.news.find(x => x.id === id); if (!n) return;
+      n.views = (n.views || 0) + 1; saveData(); renderAll();
+      document.getElementById("nm-cat").textContent = n.category; document.getElementById("nm-title").textContent = n.title;
+      document.getElementById("nm-meta").textContent = `${n.author} • ${n.date} • ${n.views} dibaca`;
+      document.getElementById("nm-img").src = n.image; document.getElementById("nm-body").textContent = n.content;
+      const m = document.getElementById("news-modal"); m.classList.remove("hidden"); m.classList.add("flex");
+    }
+    function openAllNewsModal() { document.getElementById("berita").scrollIntoView({ behavior: "smooth" }); }
+    function handleGlobalSearch(q) {
+      const box = document.getElementById("search-results-box"); const list = document.getElementById("search-results-list");
+      q = q.trim().toLowerCase(); if (!q) { box.classList.add("hidden"); return; }
+      const hits = db.news.filter(n => n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q));
+      list.innerHTML = hits.length ? hits.map(h => `<div class="cursor-pointer hover:underline font-semibold" onclick="openNewsDetail(${h.id})">📰 ${h.title}</div>`).join("") : `<div class="text-gray-500">Tidak ditemukan hasil untuk "${q}".</div>`;
+      box.classList.remove("hidden");
+    }
+    function submitContactMsg(e) {
+      e.preventDefault();
+      db.messages.unshift({ name: document.getElementById("c-name").value.trim(), email: document.getElementById("c-email").value.trim(), subject: document.getElementById("c-subject").value.trim(), body: document.getElementById("c-body").value.trim(), date: new Date().toLocaleString("id-ID") });
+      saveData(); e.target.reset(); toast("Pesan berhasil dikirim!");
+    }
+    function readFile(input, cb) { const f = input.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => cb(ev.target.result); r.readAsDataURL(f); }
+
+    function openAdmin() { const m = document.getElementById("admin-modal"); m.classList.remove("hidden"); m.classList.add("flex"); updateAdmUI(); }
+    function admLogin() {
+      if (document.getElementById("adm-user").value.trim() === db.adminAuth.username && document.getElementById("adm-pass").value.trim() === db.adminAuth.password) {
+        admLogged = true; updateAdmUI(); toast("Selamat datang di Dashboard Admin");
+      } else toast("Username atau password salah!", true);
+    }
+    function admLogout() { admLogged = false; updateAdmUI(); }
+    function updateAdmUI() {
+      document.getElementById("adm-login").classList.toggle("hidden", admLogged);
+      document.getElementById("adm-workspace").classList.toggle("hidden", !admLogged);
+      document.getElementById("adm-logout-btn").classList.toggle("hidden", !admLogged);
+      if (admLogged) admTab("dashboard");
+    }
+    function admTab(tab) {
+      const el = document.getElementById("adm-content");
+      if (tab === "dashboard") {
+        el.innerHTML = `<h3 class="font-bold text-xl">Statistik Pengunjung</h3><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"><div class="bg-white p-5 rounded-2xl border"><div class="text-xs text-gray-500">Total</div><div class="text-3xl font-bold text-emerald-800">${db.stats.totalVisits}</div></div><div class="bg-white p-5 rounded-2xl border"><div class="text-xs text-gray-500">Hari Ini</div><div class="text-3xl font-bold text-amber-600">${db.stats.todayVisits}</div></div><div class="bg-white p-5 rounded-2xl border"><div class="text-xs text-gray-500">Unik</div><div class="text-3xl font-bold text-emerald-700">${db.stats.uniqueVisitors}</div></div><div class="bg-white p-5 rounded-2xl border"><div class="text-xs text-gray-500">Pesan</div><div class="text-3xl font-bold text-slate-800">${db.messages.length}</div></div></div>`;
+      } else if (tab === "identity") {
+        el.innerHTML = `<h3 class="font-bold text-xl">Identitas Madrasah</h3><div class="grid sm:grid-cols-2 gap-4 bg-white p-5 rounded-2xl border"><div><label class="text-xs font-semibold">Nama</label><input id="ad-name" class="adm-input" value="${db.site.name}"></div><div><label class="text-xs font-semibold">Slogan</label><input id="ad-slogan" class="adm-input" value="${db.site.slogan}"></div><div class="sm:col-span-2"><label class="text-xs font-semibold">Pengumuman</label><input id="ad-ann" class="adm-input" value="${db.site.announcement}"></div></div><button onclick="db.site.name=document.getElementById('ad-name').value; db.site.slogan=document.getElementById('ad-slogan').value; db.site.announcement=document.getElementById('ad-ann').value; saveData(); renderAll(); toast('Disimpan!');" class="btn-primary px-6 py-2.5 text-sm">Simpan</button>`;
+      } else {
+        el.innerHTML = `<p class="text-sm text-gray-500">Tab ${tab} aktif.</p>`;
+      }
+    }
+
+    window.addEventListener("scroll", () => {
+      const btn = document.getElementById("back-top");
+      btn.classList.toggle("hidden", window.scrollY < 350);
+      btn.classList.toggle("flex", window.scrollY >= 350);
+    });
+    window.addEventListener("DOMContentLoaded", () => {
+      recordVisitor(); applyTheme(); applyFavicon(); renderAll(); updateClockWIB();
+      setInterval(updateClockWIB, 1000);
+      setInterval(() => { slideIdx = (slideIdx + 1) % db.heroSlides.length; renderAll(); }, 6000);
+      setTimeout(() => document.getElementById("loading-screen").classList.add("hide"), 450);
+    });
+  </script>
+</body>
+</html>
