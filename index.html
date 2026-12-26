@@ -852,8 +852,121 @@
         el.innerHTML = `<h3 class="font-bold text-xl">Statistik Pengunjung</h3><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"><div class="bg-white p-5 rounded-2xl border"><div class="text-xs text-gray-500">Total</div><div class="text-3xl font-bold text-emerald-800">${db.stats.totalVisits}</div></div><div class="bg-white p-5 rounded-2xl border"><div class="text-xs text-gray-500">Hari Ini</div><div class="text-3xl font-bold text-amber-600">${db.stats.todayVisits}</div></div><div class="bg-white p-5 rounded-2xl border"><div class="text-xs text-gray-500">Unik</div><div class="text-3xl font-bold text-emerald-700">${db.stats.uniqueVisitors}</div></div><div class="bg-white p-5 rounded-2xl border"><div class="text-xs text-gray-500">Pesan</div><div class="text-3xl font-bold text-slate-800">${db.messages.length}</div></div></div>`;
       } else if (tab === "identity") {
         el.innerHTML = `<h3 class="font-bold text-xl">Identitas Madrasah</h3><div class="grid sm:grid-cols-2 gap-4 bg-white p-5 rounded-2xl border"><div><label class="text-xs font-semibold">Nama</label><input id="ad-name" class="adm-input" value="${db.site.name}"></div><div><label class="text-xs font-semibold">Slogan</label><input id="ad-slogan" class="adm-input" value="${db.site.slogan}"></div><div class="sm:col-span-2"><label class="text-xs font-semibold">Pengumuman</label><input id="ad-ann" class="adm-input" value="${db.site.announcement}"></div></div><button onclick="db.site.name=document.getElementById('ad-name').value; db.site.slogan=document.getElementById('ad-slogan').value; db.site.announcement=document.getElementById('ad-ann').value; saveData(); renderAll(); toast('Disimpan!');" class="btn-primary px-6 py-2.5 text-sm">Simpan</button>`;
-      } else {
-        el.innerHTML = `<p class="text-sm text-gray-500">Tab ${tab} aktif.</p>`;
+      } else if (tab === "headmaster") {
+        el.innerHTML = `
+          <h3 class="font-bold text-xl">Kepala Madrasah</h3>
+          <div class="bg-white p-5 rounded-2xl border space-y-4">
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <img id="ad-hm-prev" src="${db.headmaster.photo}" class="w-24 h-28 object-cover rounded-xl border" />
+              <div class="space-y-2 flex-1 w-full">
+                <label class="text-xs font-semibold">Ganti Foto Kepala Madrasah</label>
+                <input type="file" accept="image/*" onchange="readFile(this, src => { db.headmaster.photo = src; document.getElementById('ad-hm-prev').src = src; })" class="adm-input" />
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label class="text-xs font-semibold">Nama & Gelar</label><input id="ad-hm-name" class="adm-input" value="${db.headmaster.name}"></div>
+              <div><label class="text-xs font-semibold">Jabatan</label><input id="ad-hm-role" class="adm-input" value="${db.headmaster.role}"></div>
+            </div>
+            <div><label class="text-xs font-semibold">Sambutan</label><textarea id="ad-hm-msg" rows="5" class="adm-input">${db.headmaster.message}</textarea></div>
+            <button onclick="db.headmaster.name=document.getElementById('ad-hm-name').value.trim(); db.headmaster.role=document.getElementById('ad-hm-role').value.trim(); db.headmaster.message=document.getElementById('ad-hm-msg').value.trim(); saveData(); renderAll(); toast('Sambutan Kepala Madrasah disimpan!');" class="btn-primary px-6 py-2.5 text-sm">Simpan</button>
+          </div>`;
+      } else if (tab === "hero") {
+        el.innerHTML = `
+          <h3 class="font-bold text-xl">Banner & Keunggulan</h3>
+          <div class="bg-white p-5 rounded-2xl border space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label class="text-xs font-semibold">Judul Banner 1</label><input id="ad-h-title" class="adm-input" value="${db.heroSlides[0]?.title || ''}"></div>
+              <div><label class="text-xs font-semibold">Upload Foto Banner 1</label><input type="file" accept="image/*" onchange="readFile(this, src => { db.heroSlides[0].image = src; toast('Foto banner dimuat, klik Simpan.'); })" class="adm-input" /></div>
+            </div>
+            <div><label class="text-xs font-semibold">Subjudul Banner 1</label><input id="ad-h-sub" class="adm-input" value="${db.heroSlides[0]?.subtitle || ''}"></div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+              ${db.features.map((f, i) => `<div class="p-3 rounded-xl border bg-slate-50 space-y-2"><label class="text-[11px] font-bold">Keunggulan ${i+1}</label><input id="ad-f-t-${i}" class="adm-input" value="${f.title}"><input id="ad-f-d-${i}" class="adm-input" value="${f.desc}"></div>`).join("")}
+            </div>
+            <button onclick="if(db.heroSlides[0]){db.heroSlides[0].title=document.getElementById('ad-h-title').value.trim(); db.heroSlides[0].subtitle=document.getElementById('ad-h-sub').value.trim();} db.features.forEach((f,i)=>{f.title=document.getElementById('ad-f-t-'+i).value.trim(); f.desc=document.getElementById('ad-f-d-'+i).value.trim();}); saveData(); renderAll(); toast('Banner & Keunggulan disimpan!');" class="btn-primary px-6 py-2.5 text-sm">Simpan</button>
+          </div>`;
+      } else if (tab === "news") {
+        el.innerHTML = `
+          <h3 class="font-bold text-xl">Kelola Berita</h3>
+          <div class="bg-white p-5 rounded-2xl border space-y-3">
+            <div class="grid sm:grid-cols-3 gap-3">
+              <input id="ad-n-title" class="adm-input sm:col-span-2" placeholder="Judul berita baru">
+              <input id="ad-n-cat" class="adm-input" placeholder="Kategori (mis. Prestasi)">
+            </div>
+            <textarea id="ad-n-body" rows="3" class="adm-input" placeholder="Isi berita..."></textarea>
+            <div class="flex flex-wrap items-center gap-3">
+              <input id="ad-n-file" type="file" accept="image/*" class="adm-input max-w-xs" />
+              <button onclick="const t=document.getElementById('ad-n-title').value.trim(); const b=document.getElementById('ad-n-body').value.trim(); if(!t||!b){toast('Judul dan isi wajib diisi',true);return;} const addNews=(img)=>{db.news.unshift({id:Date.now(),title:t,category:document.getElementById('ad-n-cat').value.trim()||'Berita',date:new Date().toISOString().slice(0,10),views:0,author:'Admin Madrasah',image:img||svgPlaceholder('Berita Madrasah'),content:b}); saveData(); renderAll(); admTab('news'); toast('Berita ditambahkan!');}; const inp=document.getElementById('ad-n-file'); if(inp.files?.[0]) readFile(inp,addNews); else addNews('');" class="btn-primary px-5 py-2 text-sm">Tambah & Simpan</button>
+            </div>
+          </div>
+          <div class="space-y-2">
+            ${db.news.map((n,i)=>`<div class="bg-white p-4 rounded-xl border flex items-center justify-between gap-3"><div class="text-sm font-bold">${n.title} <span class="text-xs font-normal text-gray-500">(${n.date})</span></div><button onclick="db.news.splice(${i},1); saveData(); renderAll(); admTab('news'); toast('Berita dihapus');" class="text-xs px-3 py-1.5 rounded-lg bg-red-600 text-white">Hapus</button></div>`).join("")}
+          </div>`;
+      } else if (tab === "ppdb") {
+        el.innerHTML = `
+          <h3 class="font-bold text-xl">PPDB & Poster</h3>
+          <div class="bg-white p-5 rounded-2xl border space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label class="text-xs font-semibold">Tahun Ajaran</label><input id="ad-p-year" class="adm-input" value="${db.ppdb.year}"></div>
+              <div><label class="text-xs font-semibold">Link Pendaftaran</label><input id="ad-p-url" class="adm-input" value="${db.ppdb.registerUrl}"></div>
+            </div>
+            <div><label class="text-xs font-semibold">Jadwal</label><input id="ad-p-sch" class="adm-input" value="${db.ppdb.schedule}"></div>
+            <div><label class="text-xs font-semibold">Persyaratan</label><textarea id="ad-p-req" rows="3" class="adm-input">${db.ppdb.requirements}</textarea></div>
+            <div><label class="text-xs font-semibold">Alur</label><textarea id="ad-p-flow" rows="3" class="adm-input">${db.ppdb.flow}</textarea></div>
+            <div><label class="text-xs font-semibold">Upload Poster Baru</label><input type="file" accept="image/*" onchange="readFile(this, src => { db.ppdb.posters.unshift(src); posterIdx=0; saveData(); renderAll(); admTab('ppdb'); toast('Poster PPDB diunggah!'); })" class="adm-input" /></div>
+            <button onclick="db.ppdb.year=document.getElementById('ad-p-year').value.trim(); db.ppdb.registerUrl=document.getElementById('ad-p-url').value.trim(); db.ppdb.schedule=document.getElementById('ad-p-sch').value.trim(); db.ppdb.requirements=document.getElementById('ad-p-req').value.trim(); db.ppdb.flow=document.getElementById('ad-p-flow').value.trim(); saveData(); renderAll(); toast('Pengaturan PPDB disimpan!');" class="btn-primary px-6 py-2.5 text-sm">Simpan</button>
+          </div>`;
+      } else if (tab === "gallery") {
+        el.innerHTML = `
+          <h3 class="font-bold text-xl">Galeri Kegiatan</h3>
+          <div class="bg-white p-5 rounded-2xl border space-y-3">
+            <div class="grid sm:grid-cols-3 gap-3">
+              <select id="ad-g-cat" class="adm-input"><option>KBM</option><option>Pramuka</option><option>Keagamaan</option><option>Tahfidz</option><option>Prestasi</option><option>Ekstrakurikuler</option></select>
+              <input id="ad-g-cap" class="adm-input sm:col-span-2" placeholder="Keterangan kegiatan">
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <input id="ad-g-file" type="file" accept="image/*" class="adm-input max-w-xs" />
+              <button onclick="const c=document.getElementById('ad-g-cap').value.trim()||'Dokumentasi Kegiatan'; const cat=document.getElementById('ad-g-cat').value; const inp=document.getElementById('ad-g-file'); if(!inp.files?.[0]){toast('Pilih foto terlebih dahulu',true);return;} readFile(inp,src=>{db.gallery.unshift({category:cat,caption:c,image:src}); saveData(); renderAll(); admTab('gallery'); toast('Foto galeri disimpan!');});" class="btn-primary px-5 py-2 text-sm">Upload & Simpan</button>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-4">
+            ${db.gallery.map((g,i)=>`<div class="bg-white rounded-xl border overflow-hidden"><img src="${g.image}" class="w-full h-32 object-cover"><div class="p-3 space-y-2"><div class="text-xs font-bold">${g.caption} <span class="text-emerald-700">(${g.category})</span></div><button onclick="db.gallery.splice(${i},1); saveData(); renderAll(); admTab('gallery'); toast('Foto dihapus');" class="text-xs px-2.5 py-1 rounded bg-red-600 text-white">Hapus</button></div></div>`).join("")}
+          </div>`;
+      } else if (tab === "theme") {
+        el.innerHTML = `
+          <h3 class="font-bold text-xl">Tema & Font</h3>
+          <div class="bg-white p-5 rounded-2xl border space-y-4">
+            <div class="flex flex-wrap gap-2">
+              ${Object.entries(THEME_PRESETS).map(([k,p])=>`<button onclick="db.theme={...THEME_PRESETS['${k}'],fontHeading:db.theme.fontHeading,fontBody:db.theme.fontBody,fontNav:db.theme.fontNav,anim:db.theme.anim}; applyTheme(db.theme); admTab('theme'); toast('Preset ${p.name} diterapkan (Live Preview)');" class="px-3.5 py-2 rounded-xl border text-xs font-bold hover:bg-emerald-50">${p.name}</button>`).join("")}
+            </div>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div><label class="text-xs font-semibold">Warna Utama</label><input id="ad-t-pri" type="color" class="adm-input h-10 p-1" value="${db.theme.primary}"></div>
+              <div><label class="text-xs font-semibold">Warna Aksen</label><input id="ad-t-acc" type="color" class="adm-input h-10 p-1" value="${db.theme.accent}"></div>
+              <div><label class="text-xs font-semibold">Font Isi</label><select id="ad-t-font" class="adm-input">${FONT_OPTIONS.map(f=>`<option ${db.theme.fontBody===f?'selected':''}>${f}</option>`).join("")}</select></div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="db.theme.primary=document.getElementById('ad-t-pri').value; db.theme.accent=document.getElementById('ad-t-acc').value; db.theme.fontBody=document.getElementById('ad-t-font').value; applyTheme(db.theme); toast('Live preview diperbarui');" class="btn-gold px-5 py-2 text-sm">Live Preview</button>
+              <button onclick="saveData(); renderAll(); toast('Tema disimpan!');" class="btn-primary px-5 py-2 text-sm">Simpan Tema</button>
+              <button onclick="db.theme={...THEME_PRESETS.greenGold,fontHeading:'Playfair Display',fontBody:'Poppins',fontNav:'Poppins',anim:true}; saveData(); applyTheme(db.theme); admTab('theme'); toast('Tema direset');" class="px-4 py-2 rounded-xl border text-xs font-semibold">Reset</button>
+            </div>
+          </div>`;
+      } else if (tab === "integrations") {
+        el.innerHTML = `
+          <h3 class="font-bold text-xl">Maps, Sosmed & Kontak</h3>
+          <div class="bg-white p-5 rounded-2xl border space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label class="text-xs font-semibold">Alamat</label><input id="ad-s-addr" class="adm-input" value="${db.site.address}"></div>
+              <div><label class="text-xs font-semibold">Telepon / WA</label><input id="ad-s-phone" class="adm-input" value="${db.site.phone}"></div>
+              <div><label class="text-xs font-semibold">URL Facebook</label><input id="ad-s-fb" class="adm-input" value="${db.site.fbUrl}"></div>
+              <div><label class="text-xs font-semibold">Handle Instagram</label><input id="ad-s-ig" class="adm-input" value="${db.site.igHandle}"></div>
+            </div>
+            <button onclick="db.site.address=document.getElementById('ad-s-addr').value.trim(); db.site.mapsQuery=db.site.address; db.site.phone=document.getElementById('ad-s-phone').value.trim(); db.site.fbUrl=document.getElementById('ad-s-fb').value.trim(); db.site.igHandle=document.getElementById('ad-s-ig').value.trim(); saveData(); renderAll(); toast('Integrasi disimpan!');" class="btn-primary px-6 py-2.5 text-sm">Simpan</button>
+          </div>`;
+      } else if (tab === "messages") {
+        el.innerHTML = `
+          <h3 class="font-bold text-xl">Pesan Masuk (${db.messages.length})</h3>
+          <div class="space-y-3">
+            ${db.messages.length ? db.messages.map((m,i)=>`<div class="bg-white p-4 rounded-xl border space-y-1"><div class="flex justify-between text-xs text-gray-500"><strong>${m.name} (${m.email})</strong><span>${m.date}</span></div><div class="font-bold text-sm">${m.subject}</div><p class="text-sm text-gray-700">${m.body}</p><button onclick="db.messages.splice(${i},1); saveData(); admTab('messages'); toast('Pesan dihapus');" class="text-xs text-red-600 font-semibold pt-1">Hapus</button></div>`).join("") : `<div class="bg-white p-6 rounded-xl border text-sm text-gray-500">Belum ada pesan masuk.</div>`}
+          </div>`;
       }
     }
 
